@@ -4,11 +4,11 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { useReducedMotion, useIsMobile } from "@/lib/mediaHooks";
 import WebGLFallbackBoundary from "@/components/ui/WebGLFallbackBoundary";
+import NeykoLogo from "@/components/ui/NeykoLogo";
 
-// Precomputed deterministic particle cloud coordinates (45 points = 135 floats)
 function createSeededRandom(seed) {
   let s = seed;
-  return function() {
+  return function () {
     s = (s * 9301 + 49297) % 233280;
     return s / 233280;
   };
@@ -20,7 +20,7 @@ const STATIC_HERO_PARTICLES_45 = (() => {
   for (let i = 0; i < 45; i++) {
     const theta = heroRand() * Math.PI * 2;
     const phi = Math.acos(heroRand() * 2 - 1);
-    const r = 2.0 + heroRand() * 1.8;
+    const r = 2.2 + heroRand() * 1.5;
     pos.push(
       r * Math.sin(phi) * Math.cos(theta),
       r * Math.sin(phi) * Math.sin(theta),
@@ -31,214 +31,216 @@ const STATIC_HERO_PARTICLES_45 = (() => {
 })();
 const STATIC_HERO_PARTICLES_25 = STATIC_HERO_PARTICLES_45.slice(0, 25 * 3);
 
-// Stylized 3D Glass Monogram & Prisms
-function GlassMonogram({ reducedMotion, isMobile }) {
-  const groupRef = useRef();
-  const sphere1Ref = useRef();
-  const sphere2Ref = useRef();
-  const sphere3Ref = useRef();
-  const capsuleRef = useRef();
-  const ringRef = useRef();
-  const ring2Ref = useRef();
-  const pointsRef = useRef();
+// Map SVG 0..100 coordinates into centered 3D space (~3.4 units wide/tall)
+function makeShapeFromSvgPoints(points) {
+  const shape = new THREE.Shape();
+  points.forEach(([sx, sy], idx) => {
+    const x = (sx - 50) * 0.039;
+    const y = (50 - sy) * 0.039;
+    if (idx === 0) shape.moveTo(x, y);
+    else shape.lineTo(x, y);
+  });
+  shape.closePath();
+  return shape;
+}
 
-  // Glass Material Parameters matching the iridescent reference
-  const glassMaterial = useMemo(() => {
+// Apply smooth Cyan -> Electric Blue -> Violet vertex gradient across X
+function applyBrandVertexGradient(geometry) {
+  const posAttr = geometry.attributes.position;
+  const count = posAttr.count;
+  const colors = new Float32Array(count * 3);
+
+  const cyan = new THREE.Color("#00D2FF");
+  const blue = new THREE.Color("#2E7BFF");
+  const violet = new THREE.Color("#7C3AED");
+  const tmp = new THREE.Color();
+
+  const minX = -1.72;
+  const spanX = 3.44;
+
+  for (let i = 0; i < count; i++) {
+    const x = posAttr.getX(i);
+    const t = THREE.MathUtils.clamp((x - minX) / spanX, 0, 1);
+    if (t < 0.5) {
+      tmp.copy(cyan).lerp(blue, t * 2);
+    } else {
+      tmp.copy(blue).lerp(violet, (t - 0.5) * 2);
+    }
+    colors[i * 3] = tmp.r;
+    colors[i * 3 + 1] = tmp.g;
+    colors[i * 3 + 2] = tmp.b;
+  }
+
+  geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  return geometry;
+}
+
+function Neyko3DLogo({ reducedMotion, isMobile }) {
+  const groupRef = useRef();
+  const logoGroupRef = useRef();
+  const haloRef = useRef();
+
+  const brandMaterial = useMemo(() => {
     return new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color("#EBF2FF"),
-      transmission: 0.9,
-      opacity: 1,
-      transparent: true,
-      roughness: 0.08,
-      ior: 1.5,
-      thickness: 1.4,
-      attenuationColor: new THREE.Color("#B7A8FF"),
-      attenuationDistance: 1.8,
+      vertexColors: true,
+      roughness: 0.14,
+      metalness: 0.14,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.08,
+      iridescence: 0.55,
+      iridescenceIOR: 1.32,
+      reflectivity: 0.92,
       specularIntensity: 1.0,
       specularColor: new THREE.Color("#FFFFFF"),
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.1,
-      reflectivity: 0.9,
     });
   }, []);
 
-  const iridescentSphereMaterial = useMemo(() => {
-    return new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color("#F3F0FF"),
-      transmission: 0.85,
-      transparent: true,
-      roughness: 0.12,
-      ior: 1.48,
-      thickness: 1.1,
-      attenuationColor: new THREE.Color("#6B7BFF"),
-      attenuationDistance: 1.5,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.1,
+  const { nBodyGeo, leftEyeGeo, rightEyeGeo } = useMemo(() => {
+    const bodyShape = makeShapeFromSvgPoints([
+      [8, 92],
+      [8, 8],
+      [27, 24],
+      [15, 24],
+      [15, 35],
+      [85, 76],
+      [85, 24],
+      [73, 24],
+      [92, 8],
+      [92, 92],
+      [15, 51],
+      [15, 86],
+    ]);
+
+    const lEyeShape = makeShapeFromSvgPoints([
+      [29, 35],
+      [42, 36],
+      [45, 41],
+      [33, 41],
+    ]);
+
+    const rEyeShape = makeShapeFromSvgPoints([
+      [71, 35],
+      [58, 36],
+      [55, 41],
+      [67, 41],
+    ]);
+
+    const body = new THREE.ExtrudeGeometry(bodyShape, {
+      depth: 0.42,
+      bevelEnabled: true,
+      bevelThickness: 0.07,
+      bevelSize: 0.045,
+      bevelSegments: 5,
+      curveSegments: 8,
     });
+    body.translate(0, 0, -0.21);
+    body.computeVertexNormals();
+    applyBrandVertexGradient(body);
+
+    const eyeOpts = {
+      depth: 0.34,
+      bevelEnabled: true,
+      bevelThickness: 0.045,
+      bevelSize: 0.03,
+      bevelSegments: 4,
+      curveSegments: 6,
+    };
+
+    const lEye = new THREE.ExtrudeGeometry(lEyeShape, eyeOpts);
+    lEye.translate(0, 0, -0.17);
+    lEye.computeVertexNormals();
+    applyBrandVertexGradient(lEye);
+
+    const rEye = new THREE.ExtrudeGeometry(rEyeShape, eyeOpts);
+    rEye.translate(0, 0, -0.17);
+    rEye.computeVertexNormals();
+    applyBrandVertexGradient(rEye);
+
+    return { nBodyGeo: body, leftEyeGeo: lEye, rightEyeGeo: rEye };
   }, []);
 
-  // Geometry for stylized geometric N sculpture: 3 faceted extruded / prism pillars
-  const leftPillarGeo = useMemo(() => new THREE.BoxGeometry(0.55, 3.4, 0.7), []);
-  const rightPillarGeo = useMemo(() => new THREE.BoxGeometry(0.55, 3.4, 0.7), []);
-  const diagonalGeo = useMemo(() => new THREE.BoxGeometry(0.55, 3.6, 0.7), []);
-  const capsuleGeo = useMemo(() => new THREE.CapsuleGeometry(0.32, 0.9, 16, 32), []);
-
-  // Soft floating particle cloud coordinates
   const particles = isMobile ? STATIC_HERO_PARTICLES_25 : STATIC_HERO_PARTICLES_45;
 
   useFrame((state) => {
+    if (reducedMotion) return;
     const elapsed = state.clock.getElapsedTime();
 
-    if (!reducedMotion) {
-      // 1. Subtle rhythmic float of main 3D group
-      if (groupRef.current) {
-        groupRef.current.position.y = Math.sin(elapsed * 0.6) * 0.1;
-        groupRef.current.rotation.y = Math.sin(elapsed * 0.3) * 0.08;
-      }
+    if (groupRef.current) {
+      groupRef.current.position.y = 0.05 + Math.sin(elapsed * 0.65) * 0.08;
+    }
 
-      // 2. Individual floating spheres & capsule bobs
-      if (sphere1Ref.current) {
-        sphere1Ref.current.position.y = -0.3 + Math.sin(elapsed * 0.8 + 1.2) * 0.14;
-        sphere1Ref.current.rotation.x = elapsed * 0.1;
-      }
-      if (sphere2Ref.current) {
-        sphere2Ref.current.position.y = 1.6 + Math.cos(elapsed * 0.7 + 0.5) * 0.12;
-      }
-      if (sphere3Ref.current) {
-        sphere3Ref.current.position.y = -1.4 + Math.sin(elapsed * 0.9 + 2.0) * 0.1;
-      }
-      if (capsuleRef.current) {
-        capsuleRef.current.position.y = 0.5 + Math.cos(elapsed * 0.7) * 0.15;
-        capsuleRef.current.rotation.z = -0.5 + Math.sin(elapsed * 0.5) * 0.1;
-      }
+    if (logoGroupRef.current) {
+      const targetRotY = isMobile
+        ? Math.sin(elapsed * 0.45) * 0.14
+        : state.pointer.x * 0.24 + Math.sin(elapsed * 0.4) * 0.1;
+      const targetRotX = isMobile ? 0 : -state.pointer.y * 0.14;
 
-      // 3. Orbital rings rotation
-      if (ringRef.current) {
-        ringRef.current.rotation.z = elapsed * 0.05;
-        ringRef.current.rotation.x = Math.PI / 4 + Math.sin(elapsed * 0.04) * 0.1;
-      }
-      if (ring2Ref.current) {
-        ring2Ref.current.rotation.z = -elapsed * 0.04;
-      }
+      logoGroupRef.current.rotation.y = THREE.MathUtils.lerp(
+        logoGroupRef.current.rotation.y,
+        targetRotY,
+        0.05
+      );
+      logoGroupRef.current.rotation.x = THREE.MathUtils.lerp(
+        logoGroupRef.current.rotation.x,
+        targetRotX,
+        0.05
+      );
+    }
 
-      // 4. Mouse-tracking camera parallax on desktop
-      if (!isMobile) {
-        const targetX = state.pointer.x * 0.7;
-        const targetY = state.pointer.y * 0.5 + 0.2;
-        state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, targetX, 0.04);
-        state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, targetY, 0.04);
-        state.camera.lookAt(0, 0, 0);
-      }
+    if (haloRef.current) {
+      haloRef.current.rotation.z = elapsed * 0.06;
     }
   });
 
   return (
-    <group ref={groupRef} position={[0, 0.1, 0]}>
-      {/* Central Glass 'N' Geometric Monogram Sculpture */}
-      <group position={[0, 0, 0]}>
-        {/* Left vertical glass pillar */}
-        <mesh
-          geometry={leftPillarGeo}
-          material={glassMaterial}
-          position={[-1.0, 0, 0]}
-          castShadow
-        />
-        {/* Right vertical glass pillar */}
-        <mesh
-          geometry={rightPillarGeo}
-          material={glassMaterial}
-          position={[1.0, 0, 0]}
-          castShadow
-        />
-        {/* Diagonal glass connector */}
-        <mesh
-          geometry={diagonalGeo}
-          material={glassMaterial}
-          position={[0, 0, 0.1]}
-          rotation={[0, 0, -0.58]}
-          castShadow
-        />
-        {/* Subtle internal iridescent prism core */}
-        <mesh position={[0, 0, 0]}>
-          <octahedronGeometry args={[0.55, 0]} />
-          <meshPhysicalMaterial
-            color="#6B7BFF"
-            emissive="#4D8DFF"
-            emissiveIntensity={0.35}
-            roughness={0.2}
-            transmission={0.8}
-            transparent
-            opacity={0.8}
-          />
-        </mesh>
+    <group ref={groupRef} position={[0, 0.05, 0]}>
+      {/* Signature 3D Extruded NEYKO N Mark */}
+      <group ref={logoGroupRef}>
+        <mesh geometry={nBodyGeo} material={brandMaterial} castShadow receiveShadow />
+        <mesh geometry={leftEyeGeo} material={brandMaterial} castShadow />
+        <mesh geometry={rightEyeGeo} material={brandMaterial} castShadow />
       </group>
 
-      {/* Floating Glass Pearl Spheres matching reference */}
-      <mesh
-        ref={sphere1Ref}
-        position={[-2.2, -0.3, 0.7]}
-        geometry={useMemo(() => new THREE.SphereGeometry(0.62, 32, 32), [])}
-        material={iridescentSphereMaterial}
-      />
-      <mesh
-        ref={sphere2Ref}
-        position={[2.1, 1.6, -0.3]}
-        geometry={useMemo(() => new THREE.SphereGeometry(0.42, 32, 32), [])}
-        material={iridescentSphereMaterial}
-      />
-      <mesh
-        ref={sphere3Ref}
-        position={[-1.7, 1.8, -0.8]}
-        geometry={useMemo(() => new THREE.SphereGeometry(0.3, 32, 32), [])}
-        material={iridescentSphereMaterial}
-      />
-
-      {/* Floating Glass Capsule matching reference */}
-      <mesh
-        ref={capsuleRef}
-        position={[2.4, 0.5, 0.4]}
-        rotation={[0.3, 0.2, -0.5]}
-        geometry={capsuleGeo}
-        material={glassMaterial}
-      />
-
-      {/* Orbital accent rings */}
-      <mesh ref={ringRef} rotation={[Math.PI / 4, Math.PI / 6, 0]}>
-        <torusGeometry args={[3.2, 0.004, 8, 80]} />
-        <meshBasicMaterial color="#6B7BFF" opacity={0.35} transparent />
-      </mesh>
-      <mesh ref={ring2Ref} rotation={[-Math.PI / 6, -Math.PI / 4, 0]}>
-        <torusGeometry args={[2.5, 0.003, 6, 64]} />
-        <meshBasicMaterial color="#8B5CF6" opacity={0.25} transparent />
+      {/* Restrained orbital halo ring */}
+      <mesh ref={haloRef} position={[0, 0, -0.35]} rotation={[0.25, -0.18, 0]}>
+        <torusGeometry args={[2.55, 0.006, 8, 96]} />
+        <meshBasicMaterial color="#6B7BFF" opacity={0.28} transparent />
       </mesh>
 
-      {/* Ambient floating data points */}
-      <points ref={pointsRef}>
+      {/* Subtle ambient particles */}
+      <points>
         <bufferGeometry>
-          <bufferAttribute
-            attach="attributes-position"
-            args={[particles, 3]}
-          />
+          <bufferAttribute attach="attributes-position" args={[particles, 3]} />
         </bufferGeometry>
         <pointsMaterial
           color="#6B7BFF"
-          size={isMobile ? 0.05 : 0.07}
-          sizeAttenuation={true}
+          size={isMobile ? 0.045 : 0.06}
+          sizeAttenuation
           transparent
-          opacity={0.65}
+          opacity={0.55}
         />
       </points>
 
-      {/* Soft ground reflection plane illusion */}
-      <mesh position={[0, -2.1, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[2.6, 32]} />
-        <meshBasicMaterial
-          color="#DDD5FF"
-          transparent
-          opacity={0.25}
-        />
+      {/* Soft lavender reflection disc */}
+      <mesh position={[0, -2.05, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <circleGeometry args={[2.2, 32]} />
+        <meshBasicMaterial color="#DDD5FF" transparent opacity={0.28} />
       </mesh>
     </group>
+  );
+}
+
+function HeroLogoFallback() {
+  return (
+    <div
+      className="w-full h-full flex flex-col items-center justify-center rounded-3xl border border-white/90 bg-gradient-to-br from-[#F6F5FF] via-white/85 to-[#EDE9FE] shadow-[0_12px_40px_rgba(105,91,180,0.08)] p-8 select-none"
+      aria-label="NEYKO Official Brand Mark"
+    >
+      <NeykoLogo className="w-36 h-36 sm:w-44 sm:h-44 drop-shadow-[0_14px_28px_rgba(46,123,255,0.22)]" />
+      <span className="font-display text-[10px] uppercase tracking-widest text-[#5F6475] font-semibold mt-4">
+        NEYKO. // BRAND SYSTEM
+      </span>
+    </div>
   );
 }
 
@@ -251,27 +253,21 @@ export default function HeroCanvas() {
       className="w-full h-[280px] sm:h-[360px] md:h-[460px] lg:h-[520px] relative select-none cursor-default pointer-events-none lg:pointer-events-auto"
       style={{ touchAction: "pan-y" }}
     >
-      <WebGLFallbackBoundary label="NEYKO Geometric Emblem">
+      <WebGLFallbackBoundary
+        label="NEYKO Official 3D Brand Mark"
+        fallback={<HeroLogoFallback />}
+      >
         <Canvas
-          camera={{ position: [0, 0.1, isMobile ? 5.8 : 6.0], fov: isMobile ? 52 : 46 }}
+          camera={{ position: [0, 0.05, isMobile ? 5.6 : 5.4], fov: isMobile ? 50 : 44 }}
           gl={{ antialias: true, alpha: true }}
         >
-          {/* Soft balanced studio lighting for glass refractions */}
-          <ambientLight intensity={1.1} color="#FFFFFF" />
+          <ambientLight intensity={1.35} color="#FFFFFF" />
+          <directionalLight position={[4, 5, 5]} intensity={2.1} color="#FFFFFF" />
+          <pointLight position={[-4, 2, 4]} intensity={1.8} color="#00D2FF" />
+          <pointLight position={[4, -2, 3]} intensity={1.8} color="#8B5CF6" />
+          <directionalLight position={[0, -4, -3]} intensity={0.9} color="#B7A8FF" />
 
-          {/* Key cyan-blue light */}
-          <directionalLight position={[4, 5, 4]} intensity={2.0} color="#4D8DFF" />
-
-          {/* Fill soft violet light */}
-          <pointLight position={[-4, 3, 3]} intensity={2.2} color="#B7A8FF" />
-
-          {/* Subtle magenta rim light from behind */}
-          <pointLight position={[2, -3, -2]} intensity={1.2} color="#8B5CF6" />
-
-          {/* Top white specular highlight */}
-          <directionalLight position={[0, 6, 2]} intensity={1.5} color="#FFFFFF" />
-
-          <GlassMonogram reducedMotion={reducedMotion} isMobile={isMobile} />
+          <Neyko3DLogo reducedMotion={reducedMotion} isMobile={isMobile} />
         </Canvas>
       </WebGLFallbackBoundary>
     </div>

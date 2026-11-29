@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowRight } from "lucide-react";
+import NeykoLogo from "@/components/ui/NeykoLogo";
 
 const navLinks = [
   { name: "Work", path: "/work" },
@@ -155,20 +156,9 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen(false)}
             className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-full px-1 py-0.5"
           >
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#4D8DFF] via-[#6B7BFF] to-[#8B5CF6] p-[1.5px] shadow-sm group-hover:shadow-[0_0_16px_rgba(107,123,255,0.4)] transition-all duration-300">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#00D2FF]/25 via-[#2E7BFF]/25 to-[#7C3AED]/30 p-[1.5px] shadow-sm group-hover:shadow-[0_0_16px_rgba(107,123,255,0.4)] transition-all duration-300">
               <div className="w-full h-full bg-white/95 rounded-[9.5px] flex items-center justify-center backdrop-blur-xs">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  className="w-4 h-4 text-[#6B7BFF]"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M4 20V4l16 16V4" />
-                </svg>
+                <NeykoLogo className="w-5 h-5" />
               </div>
             </div>
             <span className="font-display font-extrabold text-lg md:text-xl text-[#10111A] tracking-wider flex items-center">

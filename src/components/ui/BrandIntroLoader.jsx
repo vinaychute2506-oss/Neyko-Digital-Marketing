@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import NeykoLogo from "./NeykoLogo";
 
 const pipelineWords = ["STRATEGY", "CREATIVE", "MEDIA", "TECH", "DATA", "GROWTH"];
 
@@ -103,19 +104,9 @@ export default function BrandIntroLoader() {
               <div className="absolute -inset-3.5 rounded-full border border-[#8B5CF6]/30 animate-[spin_8s_linear_infinite]" />
               <div className="absolute -inset-1.5 rounded-full border border-[#4D8DFF]/40 animate-[spin_5s_linear_infinite_reverse]" />
 
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#4D8DFF] via-[#6B7BFF] to-[#8B5CF6] p-[2.5px] shadow-[0_12px_32px_rgba(107,123,255,0.4)]">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#00D2FF]/35 via-[#2E7BFF]/35 to-[#7C3AED]/40 p-[2px] shadow-[0_12px_32px_rgba(107,123,255,0.3)]">
                 <div className="w-full h-full bg-white rounded-[13px] flex items-center justify-center">
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="w-8 h-8 text-[#6B7BFF]"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M4 20V4l16 16V4" />
-                  </svg>
+                  <NeykoLogo className="w-9 h-9" />
                 </div>
               </div>
             </motion.div>

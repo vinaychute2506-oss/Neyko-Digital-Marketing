@@ -40,17 +40,37 @@ export default async function Image() {
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "12px",
+              gap: "14px",
             }}
           >
             <div
               style={{
-                width: "14px",
-                height: "14px",
-                borderRadius: "9999px",
-                background: "#6B7BFF",
+                width: "40px",
+                height: "40px",
+                borderRadius: "10px",
+                background: "#FFFFFF",
+                border: "1px solid #DDD5FF",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
               }}
-            />
+            >
+              <svg viewBox="0 0 100 100" width="26" height="26">
+                <defs>
+                  <linearGradient id="neykoOgGrad" x1="8%" y1="10%" x2="92%" y2="85%">
+                    <stop offset="0%" stopColor="#00D2FF" />
+                    <stop offset="50%" stopColor="#2E7BFF" />
+                    <stop offset="100%" stopColor="#7C3AED" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M8 92 L8 8 L27 24 L15 24 L15 35 L85 76 L85 24 L73 24 L92 8 L92 92 L15 51 L15 86 Z"
+                  fill="url(#neykoOgGrad)"
+                />
+                <path d="M29 35 L42 36 L45 41 L33 41 Z" fill="url(#neykoOgGrad)" />
+                <path d="M71 35 L58 36 L55 41 L67 41 Z" fill="url(#neykoOgGrad)" />
+              </svg>
+            </div>
             <span
               style={{
                 fontSize: "24px",
