@@ -1,0 +1,328 @@
+{
+  "timestamp": "2026-11-29T21:59:15.077Z",
+  "verdict": "READY WITH DISCLOSED LIMITATIONS",
+  "totalFiles": 64,
+  "backendFiles": [],
+  "files": [
+    {
+      "file": "src\\app\\about\\page.js",
+      "sha256": "8cf09c9345fdb2d1b3cc729ed628534d31a8e3327134b25bd0bbd14c4cc33fa3",
+      "size": 9710
+    },
+    {
+      "file": "src\\app\\ai-solutions\\page.js",
+      "sha256": "c6ce7d099b2f2a719f5c121210ffc242110ad11c8a460aefbb0b9a3fac2d08dc",
+      "size": 2079
+    },
+    {
+      "file": "src\\app\\api\\contact\\route.js",
+      "sha256": "f7d1287e8236a514e2f9c3dbd37b2db0e91820ec67ab6c46048aa1ba098c8323",
+      "size": 7171
+    },
+    {
+      "file": "src\\app\\api\\cron\\process-notifications\\route.js",
+      "sha256": "a9894ed32083878c95d6ed3029c7cf907b73e0bde3f47f2af2bc6f25485f9c6a",
+      "size": 2573
+    },
+    {
+      "file": "src\\app\\careers\\page.js",
+      "sha256": "533cf85d40e7af57b2f6c56c0e47e4f2e958eab6b6849298b9356adb0d7cd5bb",
+      "size": 2558
+    },
+    {
+      "file": "src\\app\\contact\\page.js",
+      "sha256": "6b024b179d52e39c91ba3d2bff75cee439a9b67e8c59687b70977218e1101561",
+      "size": 2246
+    },
+    {
+      "file": "src\\app\\error.js",
+      "sha256": "67049aa891bb596a6faf40d8f9f95862d28b9f8c0990a7e130cd4fd53c5ef45d",
+      "size": 3778
+    },
+    {
+      "file": "src\\app\\favicon.ico",
+      "sha256": "2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932",
+      "size": 25931
+    },
+    {
+      "file": "src\\app\\global-error.js",
+      "sha256": "e73d07ed24908510bda35f01c126d810714cb204a6b60d87f84c78e24bfaa8f3",
+      "size": 4344
+    },
+    {
+      "file": "src\\app\\globals.css",
+      "sha256": "0902375134c1cdc350e8e9aa5fe114e81d3ed37985d3f72b767111207d726d87",
+      "size": 5092
+    },
+    {
+      "file": "src\\app\\layout.js",
+      "sha256": "e921192278ed0cd62a7c5840d21f1891167027165a969f8055cec62d2d7e8692",
+      "size": 3439
+    },
+    {
+      "file": "src\\app\\loading.js",
+      "sha256": "22c5e743fcd5383d14164baef0a91c66928d2cb4d04e21553afff11cc3de71f1",
+      "size": 1663
+    },
+    {
+      "file": "src\\app\\manifest.js",
+      "sha256": "56f2ae3a0b9a3221a3e7aefeadd23bcd14e1f45ae60101ccc927d86aee46fbf2",
+      "size": 480
+    },
+    {
+      "file": "src\\app\\not-found.js",
+      "sha256": "b6dcc8b8c6aa57b4724bbd63cb3d085444f28a68f74b2abfbe65b31026762a72",
+      "size": 3410
+    },
+    {
+      "file": "src\\app\\opengraph-image.js",
+      "sha256": "42f5121a348799a2a75276b806ed1f1e7b82e71597a2578fc7a0819dd3b0e825",
+      "size": 3487
+    },
+    {
+      "file": "src\\app\\page.js",
+      "sha256": "f18c00f7a5ee9a6745bb312d605bd62ee722a4758967d7b47b75e479517b5920",
+      "size": 2749
+    },
+    {
+      "file": "src\\app\\privacy\\page.js",
+      "sha256": "6c3a45e15281020c57670396fe54312c144874a1579b793b6b4b92f3ec2d568f",
+      "size": 3251
+    },
+    {
+      "file": "src\\app\\robots.js",
+      "sha256": "c3d1a753ac860967643da41a67233803944a023771494f9242b440e9baced2c1",
+      "size": 439
+    },
+    {
+      "file": "src\\app\\services\\page.js",
+      "sha256": "2e58f564d0f9b5d2d8daaa4be4be484bf7070687e2818ea861ce82147018dedb",
+      "size": 5746
+    },
+    {
+      "file": "src\\app\\services\\[slug]\\page.js",
+      "sha256": "3d2b03a3c58d4912d045238c2615a49f17b7154c5beeaff0d0e5d7047439f5e0",
+      "size": 9142
+    },
+    {
+      "file": "src\\app\\sitemap.js",
+      "sha256": "094193615d02acad5783bc83f2b937209845ab6442d5d74d38ea4719783cf7c8",
+      "size": 1805
+    },
+    {
+      "file": "src\\app\\terms\\page.js",
+      "sha256": "4d20ed30691de0a04ae659b513331c29986fd9284b34b78b82570881fa820861",
+      "size": 3506
+    },
+    {
+      "file": "src\\app\\twitter-image.js",
+      "sha256": "db3b602fe83216c3cdddf0943b407ca7a0b1f59027c0d0fff9aa8cf3f4116f5b",
+      "size": 69
+    },
+    {
+      "file": "src\\app\\work\\page.js",
+      "sha256": "57f825826419b5f3702934595bb61b9037173b043f662cc06893232767f01b96",
+      "size": 6705
+    },
+    {
+      "file": "src\\app\\work\\[slug]\\page.js",
+      "sha256": "b259b08f3e6665b934e35f398b580b93caae9ba1f0b694d3111a08053f9d803c",
+      "size": 10307
+    },
+    {
+      "file": "src\\components\\home\\AiEngine.jsx",
+      "sha256": "aad5dc0636cbd468ecb19e09532a64a7de4ea57c17e187c5fbe593479d66ac6e",
+      "size": 10232
+    },
+    {
+      "file": "src\\components\\home\\AiStack.jsx",
+      "sha256": "e1756fb4a09460b45e5b70c82fc084758642478e89fe802166bf0c6d18f6dd09",
+      "size": 3372
+    },
+    {
+      "file": "src\\components\\home\\BrandSocialContentSection.jsx",
+      "sha256": "2829d8db64d82c37ff42849cf08c79aa85f4444343498abee4460f2f21e39654",
+      "size": 8203
+    },
+    {
+      "file": "src\\components\\home\\ContactForm.jsx",
+      "sha256": "f9fc5ca753de823e671676c4cdc7f7fa38456bf2dbdd45212a29957f845a8058",
+      "size": 34019
+    },
+    {
+      "file": "src\\components\\home\\CtaAccentCanvas.jsx",
+      "sha256": "c2af6f2e467ac37c68b64b7c9a527532aa2be449b8c83a2adee187404c162f52",
+      "size": 2818
+    },
+    {
+      "file": "src\\components\\home\\DemoCoreCanvas.jsx",
+      "sha256": "deb67bf86dfd2d1645c3f249c306c923d7ce67473145c181d58c3afbf172fa28",
+      "size": 6550
+    },
+    {
+      "file": "src\\components\\home\\Hero.jsx",
+      "sha256": "29c57eee65d320f0c885d6564fe916a36d50a6098665505cc75547de4c736b4b",
+      "size": 8635
+    },
+    {
+      "file": "src\\components\\home\\HeroCanvas.jsx",
+      "sha256": "20d59e2a54454db52c250fb3de9b89c34b1a69e07da18f89c0581b7d00354a05",
+      "size": 9284
+    },
+    {
+      "file": "src\\components\\home\\HowWeWorkTimeline.jsx",
+      "sha256": "046cf444fa65955b8bd3f49919742704c78a08dafcfd137bc46658e52cc2fd14",
+      "size": 2253
+    },
+    {
+      "file": "src\\components\\home\\HumanPlusAi.jsx",
+      "sha256": "4d571ceffe73e4b2af5716f1ce8ac80ad4e4ed6ac64f57aed2a2da3b03dfd38c",
+      "size": 9525
+    },
+    {
+      "file": "src\\components\\home\\IntelligenceDashboard.jsx",
+      "sha256": "2990db234a884e2112cf133e72566d95fe808d96319d6b83f175846d3e251e46",
+      "size": 10753
+    },
+    {
+      "file": "src\\components\\home\\InteractiveDemo.jsx",
+      "sha256": "4fc66c9619350aec9dbbb6d5554899a4e4d84b97d3a5a141a9d17af262e94b2b",
+      "size": 17723
+    },
+    {
+      "file": "src\\components\\home\\PortfolioMasonry.jsx",
+      "sha256": "ee6ccabba31aa2f42645d30c97acb77dce8b140161994110c23b042883b45df2",
+      "size": 7696
+    },
+    {
+      "file": "src\\components\\home\\ProblemWorkflow.jsx",
+      "sha256": "e98bd161cf685a628df54dde206a4be6061068bc4c395ff40d92d239fa621fc6",
+      "size": 13956
+    },
+    {
+      "file": "src\\components\\home\\ServicesSection.jsx",
+      "sha256": "d2f580caa888b99e626e690a9de37c1f47d90433a44534cca54315e8eb277dbd",
+      "size": 10078
+    },
+    {
+      "file": "src\\components\\home\\ServiceVisualsCanvas.jsx",
+      "sha256": "95f5fc9dfadea04be04316dcd078da7ec1154ed50ee9a1997d2980217d666b8c",
+      "size": 6329
+    },
+    {
+      "file": "src\\components\\home\\WorkflowCanvas.jsx",
+      "sha256": "d2e467f0366c81bfc0375e7590fe6b296a64f19a58215fbc5ae7c268d98a060b",
+      "size": 9280
+    },
+    {
+      "file": "src\\components\\layout\\CustomCursor.jsx",
+      "sha256": "169df0a5fc1eb3ab89749ea51e4d0cf316cdb9026f8ef8cc6ac70dabe8b3ba3b",
+      "size": 3700
+    },
+    {
+      "file": "src\\components\\layout\\Footer.jsx",
+      "sha256": "7fa8548d4abcb16b681be40be283ee6911650d01e644dbb2d9134b2f5189d048",
+      "size": 7858
+    },
+    {
+      "file": "src\\components\\layout\\Navbar.jsx",
+      "sha256": "f0c23367212d3ac1e5bd85fc2253d6db205a0438f06ef1761b917cbb3a302eb1",
+      "size": 13360
+    },
+    {
+      "file": "src\\components\\seo\\JsonLd.jsx",
+      "sha256": "8dbf6e16caf5cee0678fb91bc4d18ff6af2bea538c3a697b7f6b55fdb1e8503f",
+      "size": 403
+    },
+    {
+      "file": "src\\components\\services\\PaidMediaPlaybook.jsx",
+      "sha256": "cf2f6a936fcdccac4d83d44b6eb9eca90b64687a117b5eda7ee03b5e1ed737c6",
+      "size": 7882
+    },
+    {
+      "file": "src\\components\\ui\\BrandIntroLoader.jsx",
+      "sha256": "5d9929c280448520c3294bad5ee22af90bcf9835f940bd612a85c65204f82397",
+      "size": 7424
+    },
+    {
+      "file": "src\\components\\ui\\MagneticButton.jsx",
+      "sha256": "1f32d747e4a5fa8c32e88c32739bc46802904d639748111ffe4bf4d1150490a9",
+      "size": 2589
+    },
+    {
+      "file": "src\\components\\ui\\Marquee.jsx",
+      "sha256": "7a282598b6365f70db7e0cbe0875fee8487f44684f232ad00551d3fafef2a4c9",
+      "size": 1009
+    },
+    {
+      "file": "src\\components\\ui\\RevealText.jsx",
+      "sha256": "ec891114195c0f5c1281b1b228ab2029cd5d6d3a36df63ecf217183d243e2467",
+      "size": 1483
+    },
+    {
+      "file": "src\\components\\ui\\SectionHeading.jsx",
+      "sha256": "ee4cd824dd5d5435507b657cb8ab2a265ac16b6048b6ff551c229b578ee65b9e",
+      "size": 1056
+    },
+    {
+      "file": "src\\components\\ui\\WebGLFallbackBoundary.jsx",
+      "sha256": "a5faf52c4ccf8a70b7c69cefa4e4d86b28f6232e983e86c157dc511403b13bed",
+      "size": 2585
+    },
+    {
+      "file": "src\\data\\projects.js",
+      "sha256": "152b7dd7dd366a1488511a5b1167df147ec6606b23b5a1f304330063c4a704e4",
+      "size": 4998
+    },
+    {
+      "file": "src\\data\\services.js",
+      "sha256": "0c4da533420c3f07f4f2b7eae1a742e79016da49553de922e25fdc5e7ececc2a",
+      "size": 20765
+    },
+    {
+      "file": "src\\lib\\emailTemplates.js",
+      "sha256": "ed372fe270cadacdaca7506dab9fbbb21c80e99fe1c3d1438c8623e34a6e9f51",
+      "size": 8704
+    },
+    {
+      "file": "src\\lib\\mediaHooks.js",
+      "sha256": "fd4ec3c226b575d9076e209e3f800494f17df084b474d14a198dc294468bb5c8",
+      "size": 1260
+    },
+    {
+      "file": "src\\lib\\outboxWorker.js",
+      "sha256": "b915dfcb93aae53fc3636ce1418e03667c0390aefb6e428391ad3bdf73cbb6eb",
+      "size": 4379
+    },
+    {
+      "file": "src\\lib\\rateLimiter.js",
+      "sha256": "cd27059a3b0a212630ecf247c7ea93f854da3bbd76b8e0c5ac6ea3cfea81043f",
+      "size": 4769
+    },
+    {
+      "file": "src\\lib\\resendServer.js",
+      "sha256": "dfac702917951b573362e8cf8587c214010e794c4b6c5818425dc67540d99f51",
+      "size": 5432
+    },
+    {
+      "file": "src\\lib\\submitLead.js",
+      "sha256": "5b4c81037dbf4738fbf6caad9cf95fea74825571a6307ac8809361658ab2db0c",
+      "size": 3186
+    },
+    {
+      "file": "src\\lib\\submitStrategy.js",
+      "sha256": "7e34984f8384a8417a0c790a79c9fb4d911f0551d8d76f94bb56eedb2847f207",
+      "size": 3686
+    },
+    {
+      "file": "src\\lib\\supabaseServer.js",
+      "sha256": "ee23d9273f09ea82660b21a8acee4e6f0932c25aa2c316398c7783b16199b3e8",
+      "size": 18004
+    },
+    {
+      "file": "next.config.mjs",
+      "sha256": "fa3c42adf8f3fb8c2dc0bf18b4db2fa05f90e19c5250edfb78396a455ebfa08a",
+      "size": 2822
+    }
+  ]
+}

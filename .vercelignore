@@ -1,0 +1,19 @@
+node_modules
+.next
+.git
+.env*
+client-demo-*.mp4
+record-demo.js
+backups_8_5_6_r
+backups_8_5_7
+evidence_8_5_6
+evidence_8_5_7
+evidence_8_6
+scratch
+tests
+scripts
+supabase
+Zomato Pipeline
+AGENTS.md
+CLAUDE.md
+README.md

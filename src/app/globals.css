@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-plus-jakarta), var(--font-inter), sans-serif;
+  --font-sans: var(--font-plus-jakarta), var(--font-inter), sans-serif;
+
+  /* Primary Light Lavender Atmosphere Tokens */
+  --color-bg-light: #F6F5FF;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-alt: #F1F0FC;
+  --color-bg-card: rgba(255, 255, 255, 0.65);
+  --color-bg-glass: rgba(255, 255, 255, 0.72);
+  --color-bg-glass-card: rgba(255, 255, 255, 0.55);
+
+  /* Legacy alias so existing components seamlessly inherit the light theme */
+  --color-bg-dark: #F6F5FF;
+
+  /* Editorial Typography Tokens */
+  --color-text-primary: #10111A;
+  --color-text-secondary: #5F6475;
+  --color-text-muted: #5A6072;
+
+  /* NEYKO Exact Color Palette Tokens (Tailwind v4 @theme) */
+  --color-neyko-canvas: #F6F5FF;
+  --color-neyko-ink: #10111A;
+  --color-neyko-body: #5F6475;
+  --color-neyko-muted: #5A6072;
+  --color-neyko-blue: #2563EB;
+  --color-neyko-violet: #7C3AED;
+  --color-neyko-purple: #A855F7;
+  --color-neyko-pink: #EC4899;
+  --color-neyko-white: #FFFFFF;
+
+  /* Accent Color Palette */
+  --color-accent: #7C3AED;
+  --color-accent-blue: #2563EB;
+  --color-accent-secondary: #7C3AED;
+  --color-accent-purple: #A855F7;
+  --color-accent-pink: #EC4899;
+  --color-accent-lavender: #DDD6FE;
+  --color-accent-soft: #EDE9FE;
+  --color-accent-dim: rgba(124, 58, 237, 0.08);
+
+  /* Borders & Dividers */
+  --color-border-subtle: rgba(124, 58, 237, 0.1);
+  --color-border-glass: rgba(255, 255, 255, 0.85);
+
+  /* Animation Utilities */
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 30s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+:root {
+  --background: #F6F5FF;
+  --foreground: #10111A;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 85% 25%, rgba(77, 141, 255, 0.07) 0%, transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(183, 168, 255, 0.05) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Custom utilities for premium look */
+.text-clamp-hero {
+  font-size: clamp(2.75rem, 6.5vw + 1rem, 5.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.text-clamp-section {
+  font-size: clamp(2rem, 4.5vw + 0.5rem, 3.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+/* Custom scrollbar for light glass mode */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F6F5FF;
+}
+::-webkit-scrollbar-thumb {
+  background: #DDD5FF;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B7A8FF;
+}
+
+/* Reusable Glassmorphism utility system */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 30px rgba(105, 91, 180, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 32px rgba(105, 91, 180, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.glass-panel-hover {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-panel-hover:hover {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(139, 92, 246, 0.35);
+  box-shadow: 0 16px 40px rgba(105, 91, 180, 0.12), inset 0 1px 0 #ffffff;
+  transform: translateY(-2px);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 8px 24px rgba(105, 91, 180, 0.06);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 16px rgba(105, 91, 180, 0.06);
+}
+
+/* Gradient text utilities matching reference */
+.text-gradient-primary {
+  background: linear-gradient(135deg, #4D8DFF 0%, #6B7BFF 45%, #8B5CF6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-subtle {
+  background: linear-gradient(135deg, #10111A 30%, #5F6475 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Accessibility outline focus styles */
+*:focus-visible {
+  outline: 2px solid #3545EE;
+  outline-offset: 3px;
+}
+
+/* Reduced Motion preferences (WCAG 2.2 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

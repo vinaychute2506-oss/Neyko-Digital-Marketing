@@ -1,0 +1,7 @@
+# Outstanding Limitations (Demo Launch Gate)
+
+1. **Backend Disconnected (`503` on Contact Submit):** Supabase and Resend remain intentionally paused (Phase 8.5.7.4B & 8.5.7.4C not yet authorized). Submitting the Contact Form returns HTTP `503` and displays the honest "Submission Temporarily Unavailable" banner without storing leads or sending emails.
+2. **Domain-Dependent Metadata (`https://neyko.com`):** `metadataBase`, canonicals, `sitemap.xml`, `robots.txt`, and JSON-LD currently hardcode `https://neyko.com`. If deployed first to a temporary `*.vercel.app` demo URL, set `robots` to `noindex` for the temporary preview domain (Vercel Preview deployments do this automatically) or make the canonical base configurable via `NEXT_PUBLIC_SITE_URL` before custom-domain launch.
+3. **Illustrative AI Planning Preview:** `/ai-solutions` planning preview generates client-side illustrative workflows and explicitly disclaims that it is not live AI execution or campaign performance data.
+4. **Root Workspace Cleanup (Git Hygiene):** Local scratch/demo files in the repository root (`client-demo-*.mp4`, `record-demo.js`, `backups_8_5_*`, `evidence_*`, `Zomato Pipeline/`, `scratch/`) are not served by Next.js, but should be excluded or cleaned up before pushing to a public/Vercel Git repository.
+5. **CSP `'unsafe-inline'`:** `next.config.mjs` permits `'unsafe-inline'` for `script-src` and `style-src` to support Next.js hydration and Tailwind/Framer Motion inline styles.
