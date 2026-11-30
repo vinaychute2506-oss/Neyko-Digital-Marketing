@@ -51,5 +51,8 @@ evidence_8_5_7/
 evidence_8_6/*
 !evidence_8_6/final_demo_launch/
 evidence_10/
+evidence_11_mobile_optimisation/*
+!evidence_11_mobile_optimisation/phase_11_mobile_optimisation_report.md
+evidence_12_motion/
 scratch/
 Zomato Pipeline/

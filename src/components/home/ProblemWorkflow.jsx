@@ -246,20 +246,20 @@ export default function ProblemWorkflow() {
               <div className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
                 <Link
                   href="/services/growth-performance"
-                  className="inline-flex items-center gap-2 font-display text-xs uppercase tracking-widest text-[#10111A] hover:text-[#4D5EF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-md px-1 py-1.5 min-h-[36px] transition-colors font-bold group"
+                  className="inline-flex items-center gap-2 font-display text-xs uppercase tracking-widest text-[#10111A] hover:text-[#4D5EF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-md px-1 py-1.5 min-h-[44px] xl:min-h-[36px] transition-colors font-bold group"
                 >
                   <span>Explore Growth &amp; Performance</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/services/growth-performance#meta-ads"
-                  className="inline-flex items-center gap-1 font-display text-[11px] uppercase tracking-wider text-[#4D5EF6] hover:text-[#10111A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-md px-1 py-1.5 min-h-[36px] transition-colors font-bold"
+                  className="inline-flex items-center gap-1 font-display text-[11px] uppercase tracking-wider text-[#4D5EF6] hover:text-[#10111A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-md px-2 py-1.5 min-h-[44px] xl:min-h-[36px] transition-colors font-bold"
                 >
                   <span>Meta Ads</span>
                 </Link>
                 <Link
                   href="/services/growth-performance#google-ads"
-                  className="inline-flex items-center gap-1 font-display text-[11px] uppercase tracking-wider text-[#4D5EF6] hover:text-[#10111A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-md px-1 py-1.5 min-h-[36px] transition-colors font-bold"
+                  className="inline-flex items-center gap-1 font-display text-[11px] uppercase tracking-wider text-[#4D5EF6] hover:text-[#10111A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-md px-2 py-1.5 min-h-[44px] xl:min-h-[36px] transition-colors font-bold"
                 >
                   <span>Google Ads</span>
                 </Link>

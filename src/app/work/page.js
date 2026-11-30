@@ -63,7 +63,7 @@ export default function WorkIndexPage() {
                   {project.summary}
                 </p>
 
-                <div className={`rounded-2xl border border-[#DDD5FF]/60 bg-gradient-to-br ${project.accentBg} p-5 flex items-center justify-between gap-4 mb-6`}>
+                <div className={`rounded-2xl border border-[#DDD5FF]/60 bg-gradient-to-br ${project.accentBg} p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6`}>
                   <div>
                     <span className="font-display text-[11px] uppercase tracking-widest text-[#5F6475] font-bold block mb-1">
                       Visual Direction (Conceptual)

@@ -74,13 +74,19 @@ body {
     radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.06) 0%, transparent 40%),
     radial-gradient(circle at 85% 25%, rgba(77, 141, 255, 0.07) 0%, transparent 45%),
     radial-gradient(circle at 50% 80%, rgba(183, 168, 255, 0.05) 0%, transparent 50%);
-  background-attachment: fixed;
+  background-attachment: scroll;
+}
+
+@media (min-width: 1024px) {
+  body {
+    background-attachment: fixed;
+  }
 }
 
 /* Custom utilities for premium look */
 .text-clamp-hero {
-  font-size: clamp(2.75rem, 6.5vw + 1rem, 5.75rem);
-  line-height: 1.08;
+  font-size: clamp(2.15rem, 6.2vw + 0.75rem, 5.75rem);
+  line-height: 1.06;
   letter-spacing: -0.035em;
 }
 
@@ -153,6 +159,34 @@ body {
   background: linear-gradient(135deg, #4D8DFF 0%, #6B7BFF 45%, #8B5CF6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-animated {
+  background: linear-gradient(120deg, #4D8DFF 0%, #6B7BFF 32%, #8B5CF6 64%, #00D2FF 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: neyko-gradient-shift 9s ease-in-out infinite;
+}
+
+@keyframes neyko-gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes neyko-ambient-drift {
+  0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); }
+  50% { transform: translate3d(14px, -12px, 0) scale(1.04); }
+}
+
+.animate-ambient-drift {
+  animation: neyko-ambient-drift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ambient-drift-reverse {
+  animation: neyko-ambient-drift 18s ease-in-out infinite reverse;
+  will-change: transform;
 }
 
 .text-gradient-subtle {

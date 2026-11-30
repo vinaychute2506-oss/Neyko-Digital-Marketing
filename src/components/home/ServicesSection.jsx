@@ -124,7 +124,7 @@ export default function ServicesSection() {
                           <div className="pt-3.5 md:pt-4 border-t border-[#DDD5FF]/40 flex flex-wrap items-center justify-between gap-4">
                             <Link
                               href={`/services/${service.id}`}
-                              className="inline-flex items-center gap-2 font-display text-xs uppercase tracking-widest text-[#10111A] hover:text-[#4D5EF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-full px-1 transition-colors group cursor-pointer font-bold"
+                              className="inline-flex items-center gap-2 font-display text-xs uppercase tracking-widest text-[#10111A] hover:text-[#4D5EF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-full px-1 py-2 xl:py-0 min-h-[44px] xl:min-h-0 transition-colors group cursor-pointer font-bold"
                             >
                               Explore {service.title}
                               <div className="w-6 h-6 rounded-full bg-[#10111A] text-white flex items-center justify-center group-hover:bg-[#4D5EF6] transition-colors">

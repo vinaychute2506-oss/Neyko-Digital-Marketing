@@ -1,7 +1,9 @@
 "use client";
 import React, { useState, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Activity, Clock, FileText } from "lucide-react";
 import SectionHeading from "../ui/SectionHeading";
+import { useReducedMotion } from "@/lib/mediaHooks";
 
 const measurementPillars = [
   {
@@ -50,6 +52,7 @@ const measurementPillars = [
 
 export default function IntelligenceDashboard() {
   const [activeId, setActiveId] = useState("signals");
+  const reducedMotion = useReducedMotion();
   const tabRefs = useRef([]);
   const active = measurementPillars.find((p) => p.id === activeId) || measurementPillars[0];
 
@@ -188,13 +191,17 @@ export default function IntelligenceDashboard() {
                   <line x1="8" y1="62" x2="384" y2="62" stroke="#DDD5FF" strokeOpacity="0.5" strokeWidth="1" />
                   <line x1="8" y1="94" x2="384" y2="94" stroke="#DDD5FF" strokeOpacity="0.5" strokeWidth="1" />
 
-                  <path
+                  <motion.path
+                    key={active.id}
                     d={active.curvePath}
                     fill="none"
                     stroke="url(#measureGradient)"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
+                    initial={reducedMotion ? { pathLength: 1 } : { pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
                   />
                   <circle cx="12" cy="108" r="3.5" fill="#4D8DFF" />
                   <circle cx="196" cy="66" r="3.5" fill="#6B7BFF" />

@@ -104,19 +104,27 @@ export default function PaidMediaPlaybook({ channels }) {
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => selectChannel(ch.id)}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                className={`scroll-mt-28 relative px-5 sm:px-6 py-2.5 min-h-[44px] rounded-full font-display text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] flex items-center gap-2 ${
+                className={`scroll-mt-28 relative px-5 sm:px-6 py-2.5 min-h-[44px] rounded-full font-display text-xs uppercase tracking-wider transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] flex items-center gap-2 ${
                   isSelected
-                    ? "bg-[#10111A] text-white font-bold shadow-sm"
+                    ? "text-white font-bold"
                     : "text-[#5F6475] hover:text-[#10111A]"
                 }`}
               >
+                {isSelected && (
+                  <motion.span
+                    layoutId="paidMediaTabBg"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-[#10111A] shadow-sm -z-0"
+                    aria-hidden="true"
+                  />
+                )}
                 <span
-                  className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                  className={`relative z-10 w-1.5 h-1.5 rounded-full transition-colors ${
                     isSelected ? "bg-[#00D2FF]" : "bg-[#DDD5FF]"
                   }`}
                   aria-hidden="true"
                 />
-                <span>{ch.title}</span>
+                <span className="relative z-10">{ch.title}</span>
               </button>
             );
           })}

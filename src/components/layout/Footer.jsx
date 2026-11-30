@@ -9,16 +9,16 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-gradient-to-b from-[#F6F5FF] via-[#F1F0FC] to-[#EBEAFE] border-t border-[#DDD5FF] pt-20 pb-10 overflow-hidden z-10">
+    <footer className="relative bg-gradient-to-b from-[#F6F5FF] via-[#F1F0FC] to-[#EBEAFE] border-t border-[#DDD5FF] pt-14 md:pt-20 pb-8 md:pb-10 overflow-hidden z-10">
       {/* Subtle Background Accent Glows */}
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#8B5CF6]/5 rounded-full blur-[150px] pointer-events-none" />
       <div className="absolute top-0 left-1/4 w-80 h-80 bg-[#4D8DFF]/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="container mx-auto px-6 md:px-12 relative z-10">
-        <nav aria-label="Footer Navigation" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <nav aria-label="Footer Navigation" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 mb-10 md:mb-16">
           {/* Column 1: Brand Info */}
           <div className="flex flex-col gap-6">
-            <Link href="/" className="font-display font-bold text-2xl text-[#10111A] flex items-center gap-2.5 group">
+            <Link href="/" className="font-display font-bold text-2xl text-[#10111A] flex items-center gap-2.5 group min-h-[44px] xl:min-h-0">
               <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#00D2FF]/25 via-[#2E7BFF]/25 to-[#7C3AED]/30 p-[1.5px] shadow-sm">
                 <div className="w-full h-full bg-white/95 rounded-[9.5px] flex items-center justify-center">
                   <NeykoLogo className="w-5 h-5" />
@@ -58,7 +58,7 @@ export default function Footer() {
                 <li key={item.name}>
                   <Link
                     href={item.path}
-                    className="text-[#5F6475] hover:text-[#4D5EF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-md transition-colors duration-300 text-sm font-light inline-flex items-center min-h-[36px] py-1 px-1 -ml-1"
+                    className="text-[#5F6475] hover:text-[#4D5EF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-md transition-colors duration-300 text-sm font-light inline-flex items-center min-h-[44px] xl:min-h-[36px] py-1.5 xl:py-1 px-1 -ml-1"
                   >
                     {item.name}
                   </Link>
@@ -83,7 +83,7 @@ export default function Footer() {
                 <li key={item.name}>
                   <Link
                     href={item.path}
-                    className="text-[#5F6475] hover:text-[#4D5EF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-md transition-colors duration-300 text-sm font-light inline-flex items-center min-h-[36px] py-1 px-1 -ml-1"
+                    className="text-[#5F6475] hover:text-[#4D5EF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-md transition-colors duration-300 text-sm font-light inline-flex items-center min-h-[44px] xl:min-h-[36px] py-1.5 xl:py-1 px-1 -ml-1"
                   >
                     {item.name}
                   </Link>
@@ -109,7 +109,7 @@ export default function Footer() {
 
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-between px-4 py-3 rounded-2xl border border-[#DDD5FF] bg-white text-[#10111A] hover:border-[#6B7BFF] hover:text-[#4D5EF6] transition-all text-xs font-display font-bold uppercase tracking-wider shadow-2xs group"
+                className="inline-flex items-center justify-between px-4 py-3 min-h-[44px] rounded-2xl border border-[#DDD5FF] bg-white text-[#10111A] hover:border-[#6B7BFF] hover:text-[#4D5EF6] transition-all text-xs font-display font-bold uppercase tracking-wider shadow-2xs group"
               >
                 <span>Start a Conversation</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -123,8 +123,8 @@ export default function Footer() {
           <div className="order-2 md:order-1 flex flex-col md:flex-row items-center gap-4 text-xs text-[#5F6475] font-light">
             <span>© {currentYear} NEYKO. All rights reserved.</span>
             <span className="hidden md:inline text-[#DDD5FF]">|</span>
-            <Link href="/privacy" className="hover:text-[#10111A] transition-colors inline-flex items-center min-h-[24px] py-0.5">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-[#10111A] transition-colors inline-flex items-center min-h-[24px] py-0.5">Terms of Service</Link>
+            <Link href="/privacy" className="hover:text-[#10111A] transition-colors inline-flex items-center min-h-[44px] xl:min-h-[24px] px-2 xl:px-0 py-1 xl:py-0.5">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-[#10111A] transition-colors inline-flex items-center min-h-[44px] xl:min-h-[24px] px-2 xl:px-0 py-1 xl:py-0.5">Terms of Service</Link>
           </div>
 
           <div className="order-1 md:order-2">

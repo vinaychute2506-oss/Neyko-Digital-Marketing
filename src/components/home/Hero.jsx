@@ -41,12 +41,12 @@ export default function Hero() {
     <section
       ref={heroRef}
       onMouseMove={handleMouseMove}
-      className="relative min-h-[78vh] lg:min-h-[86vh] flex items-center justify-center bg-bg-light overflow-hidden pt-2 pb-8 sm:pt-5 sm:pb-10 md:pt-8 md:pb-12 px-5 sm:px-8 md:px-12 select-none"
+      className="relative min-h-[76vh] lg:min-h-[86vh] flex items-center justify-center bg-bg-light overflow-hidden pt-6 pb-8 sm:pt-8 sm:pb-10 md:pt-10 md:pb-12 px-5 sm:px-8 md:px-12 select-none"
       aria-label="NEYKO Hero"
     >
       {/* Atmospheric Ambient Radial Lighting */}
-      <div className="absolute top-1/4 -left-20 w-[450px] h-[450px] bg-[#8B5CF6]/8 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-1/3 -right-20 w-[550px] h-[550px] bg-[#4D8DFF]/9 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/4 -left-20 w-[450px] h-[450px] bg-[#8B5CF6]/8 rounded-full blur-[140px] pointer-events-none animate-ambient-drift" />
+      <div className="absolute top-1/3 -right-20 w-[550px] h-[550px] bg-[#4D8DFF]/9 rounded-full blur-[160px] pointer-events-none animate-ambient-drift-reverse" />
       <div className="absolute bottom-10 left-1/3 w-[400px] h-[400px] bg-[#B7A8FF]/6 rounded-full blur-[130px] pointer-events-none" />
 
       {/* Interactive Cursor Glow on Desktop */}
@@ -72,32 +72,47 @@ export default function Hero() {
             className="lg:col-span-7 flex flex-col items-start text-left"
           >
             {/* Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#DDD5FF] bg-white/80 shadow-xs mb-3 sm:mb-5 backdrop-blur-md">
-              <Sparkles className="w-3.5 h-3.5 text-[#8B5CF6]" aria-hidden="true" />
-              <span className="font-display text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#7234E8]">
+            <motion.div
+              initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
+              className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full border border-[#DDD5FF] bg-white/80 shadow-xs mb-2.5 sm:mb-5 backdrop-blur-md"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#8B5CF6] shrink-0" aria-hidden="true" />
+              <span className="font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest text-[#7234E8]">
                 DIGITAL MARKETING • CREATIVE • WEB • AI • AUTOMATION
               </span>
-            </div>
+            </motion.div>
 
             {/* Central Positioning Headline */}
-            <h1 className="font-display text-clamp-hero font-extrabold tracking-tight text-[#10111A] mb-3 sm:mb-5 leading-[1.05]">
+            <h1 className="font-display text-clamp-hero font-extrabold tracking-tight text-[#10111A] mb-2.5 sm:mb-5 leading-[1.05]">
               A.I. Tech. Growth. <br />
-              <span className="text-gradient-primary">
+              <span className="text-gradient-animated">
                 Everything.
               </span>
             </h1>
 
             {/* Supporting Narrative */}
-            <p className="text-sm sm:text-base md:text-lg text-[#5F6475] font-light max-w-xl mb-5 sm:mb-7 leading-relaxed">
+            <motion.p
+              initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              className="text-sm sm:text-base md:text-lg text-[#5F6475] font-light max-w-xl mb-4 sm:mb-7 leading-relaxed"
+            >
               Not here to just post. NEYKO combines sharp creative thinking, data-led marketing, digital experiences and intelligent tools into one connected growth partner.
-            </p>
+            </motion.p>
 
             {/* Dual Action CTAs (Direct Links - Zero Nested Interactive Controls) */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-5 sm:mb-8 w-full sm:w-auto">
+            <motion.div
+              initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-4 mb-4 sm:mb-8 w-full sm:w-auto"
+            >
               <Link
                 href="/contact"
                 aria-label="Start a Conversation — Contact NEYKO"
-                className="w-full sm:w-auto min-h-[46px] sm:min-h-[48px] px-7 sm:px-8 py-3 sm:py-4 rounded-full font-display text-xs font-bold uppercase tracking-wider bg-[#10111A] text-white hover:bg-[#252838] hover:shadow-[0_8px_24px_rgba(16,17,26,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] focus-visible:ring-offset-2 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer group"
+                className="w-full sm:w-auto min-h-[46px] sm:min-h-[48px] px-7 sm:px-8 py-3 sm:py-4 rounded-full font-display text-xs font-bold uppercase tracking-wider bg-[#10111A] text-white hover:bg-[#252838] hover:shadow-[0_8px_24px_rgba(16,17,26,0.2)] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] focus-visible:ring-offset-2 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer group"
               >
                 <span>Start a Conversation</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
@@ -105,25 +120,28 @@ export default function Hero() {
               <Link
                 href="/services"
                 aria-label="Explore Capabilities"
-                className="w-full sm:w-auto min-h-[46px] sm:min-h-[48px] px-7 sm:px-8 py-3 sm:py-4 rounded-full font-display text-xs font-semibold uppercase tracking-wider bg-white/80 hover:bg-white text-[#10111A] border border-white/90 shadow-xs hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] focus-visible:ring-offset-2 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer group"
+                className="w-full sm:w-auto min-h-[46px] sm:min-h-[48px] px-7 sm:px-8 py-3 sm:py-4 rounded-full font-display text-xs font-semibold uppercase tracking-wider bg-white/80 hover:bg-white text-[#10111A] border border-white/90 shadow-xs hover:shadow-md active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] focus-visible:ring-offset-2 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer group"
               >
                 <span>Explore Capabilities</span>
                 <ArrowUpRight className="w-4 h-4 text-[#4D5EF6] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
               </Link>
-            </div>
+            </motion.div>
 
             {/* Five Connected Operating Levers */}
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <span className="font-display text-[11px] uppercase tracking-widest text-[#5F6475] font-bold mr-1">
                 One System:
               </span>
-              {connectedPillars.map((pillar) => (
-                <span
+              {connectedPillars.map((pillar, idx) => (
+                <motion.span
                   key={pillar}
-                  className="text-[11px] font-display font-medium text-[#10111A] bg-white/75 border border-[#DDD5FF]/80 px-3 py-1 rounded-full shadow-2xs"
+                  initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45, delay: 0.28 + idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                  className="text-[11px] font-display font-medium text-[#10111A] bg-white/75 border border-[#DDD5FF]/80 hover:border-[#6B7BFF]/60 hover:bg-white hover:-translate-y-0.5 transition-all duration-200 px-3 py-1 rounded-full shadow-2xs"
                 >
                   {pillar}
-                </span>
+                </motion.span>
               ))}
             </div>
           </motion.div>

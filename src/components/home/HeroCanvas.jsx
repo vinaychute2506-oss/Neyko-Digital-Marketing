@@ -2,7 +2,7 @@
 import React, { useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { useReducedMotion, useIsMobile } from "@/lib/mediaHooks";
+import { useReducedMotion, useIsMobile, useInViewport } from "@/lib/mediaHooks";
 import WebGLFallbackBoundary from "@/components/ui/WebGLFallbackBoundary";
 import NeykoLogo from "@/components/ui/NeykoLogo";
 
@@ -79,6 +79,7 @@ function Neyko3DLogo({ reducedMotion, isMobile }) {
   const groupRef = useRef();
   const logoGroupRef = useRef();
   const haloRef = useRef();
+  const particlesRef = useRef();
 
   const brandMaterial = useMemo(() => {
     return new THREE.MeshPhysicalMaterial({
@@ -185,10 +186,21 @@ function Neyko3DLogo({ reducedMotion, isMobile }) {
         targetRotX,
         0.05
       );
+      logoGroupRef.current.rotation.z = THREE.MathUtils.lerp(
+        logoGroupRef.current.rotation.z,
+        Math.sin(elapsed * 0.35) * 0.025,
+        0.04
+      );
     }
 
     if (haloRef.current) {
-      haloRef.current.rotation.z = elapsed * 0.06;
+      haloRef.current.rotation.z = elapsed * 0.08;
+      const haloScale = 1 + Math.sin(elapsed * 0.9) * 0.015;
+      haloRef.current.scale.set(haloScale, haloScale, 1);
+    }
+
+    if (particlesRef.current) {
+      particlesRef.current.rotation.y = elapsed * 0.04;
     }
   });
 
@@ -208,7 +220,7 @@ function Neyko3DLogo({ reducedMotion, isMobile }) {
       </mesh>
 
       {/* Subtle ambient particles */}
-      <points>
+      <points ref={particlesRef}>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[particles, 3]} />
         </bufferGeometry>
@@ -247,9 +259,12 @@ function HeroLogoFallback() {
 export default function HeroCanvas() {
   const reducedMotion = useReducedMotion();
   const isMobile = useIsMobile();
+  const containerRef = useRef(null);
+  const inView = useInViewport(containerRef);
 
   return (
     <div
+      ref={containerRef}
       className="w-full h-[240px] sm:h-[310px] md:h-[370px] lg:h-[420px] relative select-none cursor-default pointer-events-none lg:pointer-events-auto"
       style={{ touchAction: "pan-y" }}
     >
@@ -258,6 +273,8 @@ export default function HeroCanvas() {
         fallback={<HeroLogoFallback />}
       >
         <Canvas
+          frameloop={inView && !reducedMotion ? "always" : "demand"}
+          dpr={isMobile ? [1, 1.5] : [1, 2]}
           camera={{ position: [0, 0.05, isMobile ? 5.6 : 5.4], fov: isMobile ? 50 : 44 }}
           gl={{ antialias: true, alpha: true }}
         >

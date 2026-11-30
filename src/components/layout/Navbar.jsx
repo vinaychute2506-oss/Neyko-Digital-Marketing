@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowRight } from "lucide-react";
 import NeykoLogo from "@/components/ui/NeykoLogo";
+import { useReducedMotion } from "@/lib/mediaHooks";
 
 const navLinks = [
   { name: "Work", path: "/work" },
@@ -24,6 +25,7 @@ export default function Navbar() {
   const [lastScrollY, setLastScrollY] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const reducedMotion = useReducedMotion();
   const toggleButtonRef = useRef(null);
   const drawerRef = useRef(null);
 
@@ -142,7 +144,10 @@ export default function Navbar() {
           visible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0 pointer-events-none"
         }`}
       >
-        <div
+        <motion.div
+          initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className={`mx-auto max-w-6xl flex items-center justify-between pointer-events-auto px-4 sm:px-6 md:px-7 py-2.5 sm:py-3 rounded-full transition-all duration-300 ${
             scrolled
               ? "bg-white/95 backdrop-blur-2xl shadow-[0_12px_40px_rgba(105,91,180,0.15)] border border-white"
@@ -154,7 +159,7 @@ export default function Navbar() {
             href="/"
             aria-label="NEYKO Home"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-full px-1 py-0.5"
+            className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-full px-1 py-0.5 min-h-[44px] xl:min-h-0"
           >
             <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#00D2FF]/25 via-[#2E7BFF]/25 to-[#7C3AED]/30 p-[1.5px] shadow-sm group-hover:shadow-[0_0_16px_rgba(107,123,255,0.4)] transition-all duration-300">
               <div className="w-full h-full bg-white/95 rounded-[9.5px] flex items-center justify-center backdrop-blur-xs">
@@ -178,7 +183,7 @@ export default function Navbar() {
                   key={link.name}
                   href={link.path}
                   aria-current={isActive ? "page" : undefined}
-                  className={`font-display text-xs uppercase tracking-wider font-semibold transition-all duration-200 relative py-1.5 px-1 flex flex-col items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-md ${
+                  className={`font-display text-xs uppercase tracking-wider font-semibold transition-all duration-200 relative py-1.5 px-2 min-h-[44px] flex flex-col items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-md ${
                     isActive ? "text-[#10111A]" : "text-[#5F6475] hover:text-[#10111A]"
                   }`}
                 >
@@ -200,7 +205,7 @@ export default function Navbar() {
             <Link
               href="/contact"
               aria-label="Let's Talk — Contact NEYKO"
-              className="px-6 py-2.5 min-h-[40px] rounded-full font-display text-xs font-bold uppercase tracking-wider bg-[#10111A] text-white hover:bg-[#252838] hover:shadow-[0_6px_20px_rgba(16,17,26,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] focus-visible:ring-offset-2 transition-all duration-300 inline-flex items-center gap-2 cursor-pointer group"
+              className="px-6 py-2.5 min-h-[44px] rounded-full font-display text-xs font-bold uppercase tracking-wider bg-[#10111A] text-white hover:bg-[#252838] hover:shadow-[0_6px_20px_rgba(16,17,26,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] focus-visible:ring-offset-2 transition-all duration-300 inline-flex items-center gap-2 cursor-pointer group"
             >
               <span>Let&apos;s Talk</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-300" aria-hidden="true" />
@@ -219,7 +224,7 @@ export default function Navbar() {
           >
             {mobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
           </button>
-        </div>
+        </motion.div>
       </header>
 
       {/* Animated Light Glass Mobile Drawer */}
@@ -233,15 +238,15 @@ export default function Navbar() {
             id="mobile-navigation-drawer"
             initial={{ opacity: 0, y: "-100%" }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: "-100%" }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 bg-[#F6F5FF]/95 backdrop-blur-2xl z-40 flex flex-col justify-between px-6 py-24 md:px-12 overflow-y-auto"
+            exit={{ opacity: 0, y: "-100%", transition: { duration: 0.18, ease: [0.16, 1, 0.3, 1] } }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 bg-[#F6F5FF]/95 backdrop-blur-2xl z-40 flex flex-col justify-between px-6 pt-24 pb-8 sm:pb-12 md:px-12 overflow-y-auto"
           >
             <div className="absolute top-1/4 right-1/4 w-72 h-72 bg-[#8B5CF6]/10 rounded-full blur-[100px] pointer-events-none" />
             <div className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-[#4D8DFF]/10 rounded-full blur-[120px] pointer-events-none" />
 
-            <div className="relative z-10 flex flex-col justify-center flex-grow">
-              <span className="font-display text-xs text-[#7234E8] uppercase tracking-widest mb-6 font-semibold">
+            <div className="relative z-10 flex flex-col justify-start pt-6 sm:pt-10 flex-grow">
+              <span className="font-display text-xs text-[#7234E8] uppercase tracking-widest mb-4 sm:mb-5 font-semibold">
                 {"// Navigation"}
               </span>
               <nav aria-label="Mobile Navigation" className="flex flex-col gap-4 md:gap-6">

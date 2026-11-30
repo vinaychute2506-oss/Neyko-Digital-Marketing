@@ -1,5 +1,5 @@
 "use client";
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, useState, useEffect } from "react";
 
 function subscribeReducedMotion(callback) {
   if (typeof window === "undefined") return () => {};
@@ -46,4 +46,29 @@ export function useIsMobile() {
     getIsMobileSnapshot,
     getIsMobileServerSnapshot
   );
+}
+
+/**
+ * Observes whether a DOM ref is currently near/inside the viewport.
+ * Used to pause offscreen WebGL/R3F animation loops cleanly.
+ */
+export function useInViewport(ref, rootMargin = "160px") {
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    const el = ref?.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+      },
+      { rootMargin }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref, rootMargin]);
+
+  return inView;
 }

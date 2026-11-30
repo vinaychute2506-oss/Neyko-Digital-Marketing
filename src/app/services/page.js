@@ -68,7 +68,7 @@ export default function ServicesIndexPage() {
 
               <Link
                 href={`/services/${service.id}`}
-                className="mt-2 pt-2 inline-flex items-center gap-2 font-display text-xs uppercase tracking-widest text-[#10111A] hover:text-[#4D5EF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-full transition-colors cursor-pointer font-bold group min-h-[28px]"
+                className="mt-2 pt-2 inline-flex items-center gap-2 font-display text-xs uppercase tracking-widest text-[#10111A] hover:text-[#4D5EF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-full transition-colors cursor-pointer font-bold group min-h-[44px] xl:min-h-[28px]"
               >
                 Explore {service.title} <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </Link>

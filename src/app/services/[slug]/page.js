@@ -79,7 +79,7 @@ export default async function ServiceDetailPage({ params }) {
         {/* Back Link */}
         <Link
           href="/services"
-          className="inline-flex items-center gap-2 text-xs font-display text-[#5F6475] hover:text-[#4D5EF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-md px-1 py-1.5 min-h-[36px] transition-colors uppercase tracking-widest mb-8 group font-semibold"
+          className="inline-flex items-center gap-2 text-xs font-display text-[#5F6475] hover:text-[#4D5EF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-md px-1 py-1.5 min-h-[44px] xl:min-h-[36px] transition-colors uppercase tracking-widest mb-8 group font-semibold"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" aria-hidden="true" /> Back to Capabilities
         </Link>

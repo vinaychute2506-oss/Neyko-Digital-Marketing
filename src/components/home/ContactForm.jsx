@@ -424,7 +424,7 @@ export default function ContactForm({ initialIndustry, initialService, standalon
                       placeholder="Your full name"
                       aria-invalid={Boolean(fieldErrors.name)}
                       aria-describedby={fieldErrors.name ? "error-lead-name" : undefined}
-                      className={`bg-white border rounded-xl p-3.5 text-xs text-[#10111A] outline-none font-medium shadow-xs transition-all min-h-[44px] ${
+                      className={`bg-white border rounded-xl p-3.5 text-base sm:text-xs text-[#10111A] outline-none font-medium shadow-xs transition-all min-h-[44px] ${
                         fieldErrors.name
                           ? "border-[#C00030] focus:border-[#C00030] focus:ring-2 focus:ring-[#C00030]/20"
                           : "border-[#DDD5FF] focus:border-[#6B7BFF] focus:ring-2 focus:ring-[#3545EE]/25"
@@ -457,7 +457,7 @@ export default function ContactForm({ initialIndustry, initialService, standalon
                       placeholder="Your brand or company name"
                       aria-invalid={Boolean(fieldErrors.company)}
                       aria-describedby={fieldErrors.company ? "error-lead-company" : undefined}
-                      className={`bg-white border rounded-xl p-3.5 text-xs text-[#10111A] outline-none font-medium shadow-xs transition-all min-h-[44px] ${
+                      className={`bg-white border rounded-xl p-3.5 text-base sm:text-xs text-[#10111A] outline-none font-medium shadow-xs transition-all min-h-[44px] ${
                         fieldErrors.company
                           ? "border-[#C00030] focus:border-[#C00030] focus:ring-2 focus:ring-[#C00030]/20"
                           : "border-[#DDD5FF] focus:border-[#6B7BFF] focus:ring-2 focus:ring-[#3545EE]/25"
@@ -490,7 +490,7 @@ export default function ContactForm({ initialIndustry, initialService, standalon
                       placeholder="you@company.com"
                       aria-invalid={Boolean(fieldErrors.email)}
                       aria-describedby={fieldErrors.email ? "error-lead-email" : undefined}
-                      className={`bg-white border rounded-xl p-3.5 text-xs text-[#10111A] outline-none font-medium shadow-xs transition-all min-h-[44px] ${
+                      className={`bg-white border rounded-xl p-3.5 text-base sm:text-xs text-[#10111A] outline-none font-medium shadow-xs transition-all min-h-[44px] ${
                         fieldErrors.email
                           ? "border-[#C00030] focus:border-[#C00030] focus:ring-2 focus:ring-[#C00030]/20"
                           : "border-[#DDD5FF] focus:border-[#6B7BFF] focus:ring-2 focus:ring-[#3545EE]/25"
@@ -523,7 +523,7 @@ export default function ContactForm({ initialIndustry, initialService, standalon
                       placeholder="https://yourbrand.com"
                       aria-invalid={Boolean(fieldErrors.website)}
                       aria-describedby={fieldErrors.website ? "error-lead-website" : undefined}
-                      className={`bg-white border rounded-xl p-3.5 text-xs text-[#10111A] outline-none font-medium shadow-xs transition-all min-h-[44px] ${
+                      className={`bg-white border rounded-xl p-3.5 text-base sm:text-xs text-[#10111A] outline-none font-medium shadow-xs transition-all min-h-[44px] ${
                         fieldErrors.website
                           ? "border-[#C00030] focus:border-[#C00030] focus:ring-2 focus:ring-[#C00030]/20"
                           : "border-[#DDD5FF] focus:border-[#6B7BFF] focus:ring-2 focus:ring-[#3545EE]/25"
@@ -547,7 +547,7 @@ export default function ContactForm({ initialIndustry, initialService, standalon
                       name="industry"
                       value={industryKey}
                       onChange={(e) => setIndustryKey(e.target.value)}
-                      className="bg-white border border-[#DDD5FF] rounded-xl p-3.5 text-xs text-[#10111A] focus:border-[#6B7BFF] focus:ring-2 focus:ring-[#3545EE]/25 outline-none cursor-pointer shadow-xs transition-all min-h-[44px]"
+                      className="bg-white border border-[#DDD5FF] rounded-xl py-3.5 pl-3.5 pr-9 text-base sm:text-xs text-[#10111A] focus:border-[#6B7BFF] focus:ring-2 focus:ring-[#3545EE]/25 outline-none cursor-pointer shadow-xs transition-all min-h-[44px] w-full truncate"
                       disabled={loading}
                     >
                       {INDUSTRY_OPTIONS.map((opt) => (
@@ -566,7 +566,7 @@ export default function ContactForm({ initialIndustry, initialService, standalon
                       name="service"
                       value={serviceKey}
                       onChange={(e) => setServiceKey(e.target.value)}
-                      className="bg-white border border-[#DDD5FF] rounded-xl p-3.5 text-xs text-[#10111A] focus:border-[#6B7BFF] focus:ring-2 focus:ring-[#3545EE]/25 outline-none cursor-pointer shadow-xs transition-all min-h-[44px]"
+                      className="bg-white border border-[#DDD5FF] rounded-xl py-3.5 pl-3.5 pr-9 text-base sm:text-xs text-[#10111A] focus:border-[#6B7BFF] focus:ring-2 focus:ring-[#3545EE]/25 outline-none cursor-pointer shadow-xs transition-all min-h-[44px] w-full truncate"
                       disabled={loading}
                     >
                       {SERVICE_OPTIONS.map((opt) => (
@@ -585,7 +585,7 @@ export default function ContactForm({ initialIndustry, initialService, standalon
                       name="budget"
                       value={budgetKey}
                       onChange={(e) => setBudgetKey(e.target.value)}
-                      className="bg-white border border-[#DDD5FF] rounded-xl p-3.5 text-xs text-[#10111A] focus:border-[#6B7BFF] focus:ring-2 focus:ring-[#3545EE]/25 outline-none cursor-pointer shadow-xs transition-all min-h-[44px]"
+                      className="bg-white border border-[#DDD5FF] rounded-xl py-3.5 pl-3.5 pr-9 text-base sm:text-xs text-[#10111A] focus:border-[#6B7BFF] focus:ring-2 focus:ring-[#3545EE]/25 outline-none cursor-pointer shadow-xs transition-all min-h-[44px] w-full truncate"
                       disabled={loading}
                     >
                       {BUDGET_OPTIONS.map((opt) => (
@@ -604,7 +604,7 @@ export default function ContactForm({ initialIndustry, initialService, standalon
                       name="goal"
                       value={goalKey}
                       onChange={(e) => setGoalKey(e.target.value)}
-                      className="bg-white border border-[#DDD5FF] rounded-xl p-3.5 text-xs text-[#10111A] focus:border-[#6B7BFF] focus:ring-2 focus:ring-[#3545EE]/25 outline-none cursor-pointer shadow-xs transition-all min-h-[44px]"
+                      className="bg-white border border-[#DDD5FF] rounded-xl py-3.5 pl-3.5 pr-9 text-base sm:text-xs text-[#10111A] focus:border-[#6B7BFF] focus:ring-2 focus:ring-[#3545EE]/25 outline-none cursor-pointer shadow-xs transition-all min-h-[44px] w-full truncate"
                       disabled={loading}
                     >
                       {GOAL_OPTIONS.map((opt) => (
@@ -619,7 +619,7 @@ export default function ContactForm({ initialIndustry, initialService, standalon
                       type="submit"
                       disabled={loading}
                       aria-busy={loading}
-                      className="flex-1 py-4 min-h-[48px] rounded-xl font-display font-bold text-xs uppercase tracking-widest bg-[#10111A] text-white hover:bg-[#252838] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] focus-visible:ring-offset-2 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="flex-1 py-4 min-h-[48px] rounded-xl font-display font-bold text-xs uppercase tracking-widest bg-[#10111A] text-white hover:bg-[#252838] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] focus-visible:ring-offset-2 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {loading ? (
                         <>

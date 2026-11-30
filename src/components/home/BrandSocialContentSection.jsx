@@ -3,6 +3,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, Film, Camera, Sparkles } from "lucide-react";
 import SectionHeading from "../ui/SectionHeading";
+import { MotionReveal } from "../ui/MotionPrimitives";
 
 const socialPhases = [
   { num: "01", title: "ATTRACT", desc: "Hooks, relevance and platform discoverability." },
@@ -57,7 +58,7 @@ export default function BrandSocialContentSection() {
                 </div>
                 <Link
                   href="/services/brand-social"
-                  className="inline-flex items-center gap-1.5 font-display text-[11px] uppercase tracking-wider text-[#10111A] hover:text-[#4D5EF6] font-bold"
+                  className="inline-flex items-center gap-1.5 font-display text-[11px] uppercase tracking-wider text-[#10111A] hover:text-[#4D5EF6] font-bold min-h-[44px] xl:min-h-0 py-1.5"
                 >
                   Brand &amp; Social <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
@@ -89,7 +90,7 @@ export default function BrandSocialContentSection() {
                 </div>
                 <Link
                   href="/services/content-production"
-                  className="inline-flex items-center gap-1.5 font-display text-[11px] uppercase tracking-wider text-[#10111A] hover:text-[#4D5EF6] font-bold"
+                  className="inline-flex items-center gap-1.5 font-display text-[11px] uppercase tracking-wider text-[#10111A] hover:text-[#4D5EF6] font-bold min-h-[44px] xl:min-h-0 py-1.5"
                 >
                   Content Production <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
@@ -98,8 +99,8 @@ export default function BrandSocialContentSection() {
           </div>
 
           {/* Right Column: Editorial Mockup Frame Reflecting Portfolio p. 10 */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="w-full max-w-sm rounded-3xl border border-white/95 bg-white/85 backdrop-blur-xl p-6 shadow-[0_18px_50px_rgba(105,91,180,0.1)] relative">
+          <MotionReveal className="lg:col-span-5 flex justify-center" delay={0.12}>
+            <div className="w-full max-w-sm rounded-3xl border border-white/95 bg-white/85 backdrop-blur-xl p-6 shadow-[0_18px_50px_rgba(105,91,180,0.1)] hover:shadow-[0_24px_60px_rgba(105,91,180,0.14)] hover:-translate-y-1 transition-all duration-500 relative">
               {/* Mockup Header */}
               <div className="flex items-center justify-between border-b border-[#DDD5FF]/50 pb-3.5 mb-4">
                 <div className="flex items-center gap-2.5">
@@ -144,7 +145,7 @@ export default function BrandSocialContentSection() {
                 </span>
               </div>
             </div>
-          </div>
+          </MotionReveal>
 
         </div>
       </div>

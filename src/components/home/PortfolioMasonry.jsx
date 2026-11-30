@@ -3,6 +3,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SectionHeading from "../ui/SectionHeading";
+import { MotionStagger, MotionStaggerItem } from "../ui/MotionPrimitives";
 import { projects, additionalFormats } from "@/data/projects";
 
 function ConceptualArtwork({ project }) {
@@ -50,19 +51,19 @@ export default function PortfolioMasonry() {
         </div>
 
         {/* Selected Projects Grid: Crèmevora, WAAK, Aadil Fragrances */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-14">
+        <MotionStagger className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-14" stagger={0.09}>
           {projects.map((project, idx) => {
             const isWide = idx === 0;
 
             return (
-              <Link
-                key={project.id}
-                href={`/work/${project.id}`}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/90 bg-white/80 backdrop-blur-xl p-7 sm:p-9 min-h-[340px] transition-all duration-500 shadow-[0_12px_40px_rgba(105,91,180,0.06)] hover:shadow-[0_20px_50px_rgba(105,91,180,0.12)] hover:border-white hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] ${
-                  isWide ? "md:col-span-2 bg-gradient-to-br from-white/95 via-white/85 to-[#F1F0FC]/70" : ""
-                }`}
-                data-cursor="VIEW"
-              >
+              <MotionStaggerItem key={project.id} className={isWide ? "md:col-span-2" : ""}>
+                <Link
+                  href={`/work/${project.id}`}
+                  className={`h-full group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/90 bg-white/80 backdrop-blur-xl p-7 sm:p-9 min-h-[340px] transition-all duration-500 shadow-[0_12px_40px_rgba(105,91,180,0.06)] hover:shadow-[0_20px_50px_rgba(105,91,180,0.12)] hover:border-white hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] ${
+                    isWide ? "bg-gradient-to-br from-white/95 via-white/85 to-[#F1F0FC]/70" : ""
+                  }`}
+                  data-cursor="VIEW"
+                >
                 <div>
                   <div className="flex justify-between items-start">
                     <div>
@@ -99,9 +100,10 @@ export default function PortfolioMasonry() {
                   </span>
                 </div>
               </Link>
+              </MotionStaggerItem>
             );
           })}
-        </div>
+        </MotionStagger>
 
         {/* 04 // Additional Formats: Flexible By Category (Portfolio pp. 14, 18) */}
         <div className="rounded-3xl border border-white/90 bg-white/80 backdrop-blur-xl p-7 sm:p-9 shadow-[0_10px_35px_rgba(105,91,180,0.06)]">

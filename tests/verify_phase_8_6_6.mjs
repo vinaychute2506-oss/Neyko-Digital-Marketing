@@ -90,8 +90,10 @@ async function run() {
     page.on('response', onResponse);
     page.on('requestfailed', onReqFailed);
 
-    const navRes = await page.goto(`${BASE_URL}${route}`, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(400);
+    const navRes = await page.goto(`${BASE_URL}${route}`, { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('h1').first().waitFor({ state: 'visible', timeout: 10000 });
+    await page.waitForTimeout(500);
 
     const seoData = await page.evaluate(() => {
       const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || null;

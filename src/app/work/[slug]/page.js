@@ -92,7 +92,7 @@ export default async function ProjectDetailPage({ params }) {
         {/* Back Link */}
         <Link
           href="/work"
-          className="inline-flex items-center gap-2 text-xs font-display text-[#5F6475] hover:text-[#4D5EF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-md px-1 py-1.5 min-h-[36px] transition-colors uppercase tracking-widest mb-8 group font-semibold"
+          className="inline-flex items-center gap-2 text-xs font-display text-[#5F6475] hover:text-[#4D5EF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE] rounded-md px-1 py-1.5 min-h-[44px] xl:min-h-[36px] transition-colors uppercase tracking-widest mb-8 group font-semibold"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" aria-hidden="true" /> Back to Selected Work
         </Link>
@@ -170,7 +170,7 @@ export default async function ProjectDetailPage({ params }) {
                   <Link
                     key={cap}
                     href={capHref}
-                    className="text-xs font-semibold text-[#3545EE] bg-[#6B7BFF]/10 hover:bg-[#6B7BFF]/20 px-3 py-1.5 min-h-[32px] inline-flex items-center gap-1 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE]"
+                    className="text-xs font-semibold text-[#3545EE] bg-[#6B7BFF]/10 hover:bg-[#6B7BFF]/20 px-3.5 py-2 min-h-[44px] xl:min-h-[32px] inline-flex items-center gap-1 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE]"
                   >
                     <span>{cap}</span>
                     <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
