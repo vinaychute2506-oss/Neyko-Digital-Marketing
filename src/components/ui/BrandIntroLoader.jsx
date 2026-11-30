@@ -121,7 +121,7 @@ export default function BrandIntroLoader() {
               <span className="font-display font-black text-2xl tracking-wider text-[#10111A]">
                 NEYKO<span className="text-[#8B5CF6]">.</span>
               </span>
-              <span className="font-display text-[9px] uppercase border border-[#DDD5FF] bg-white text-[#5F6475] px-2.5 py-0.5 rounded-full tracking-widest font-bold shadow-xs">
+              <span className="font-display text-[11px] uppercase border border-[#DDD5FF] bg-white text-[#5F6475] px-2.5 py-0.5 rounded-full tracking-widest font-bold shadow-xs">
                 AGENCY
               </span>
             </motion.div>
@@ -141,7 +141,7 @@ export default function BrandIntroLoader() {
                   <span className="font-display text-xs font-bold uppercase tracking-[0.25em] text-[#6B7BFF]">
                     {pipelineWords[wordIndex]}
                   </span>
-                  <span className="font-display text-[9px] uppercase tracking-widest text-[#5F6475]">
+                  <span className="font-display text-[11px] uppercase tracking-widest text-[#5F6475]">
                     {"// SYSTEM"}
                   </span>
                 </motion.div>

@@ -44,7 +44,7 @@ export default function ServicesIndexPage() {
                   <span className="font-display text-xs text-[#4D5EF6] font-bold">
                     {service.num} {"//"}
                   </span>
-                  <span className="font-display text-[9px] uppercase tracking-widest text-[#5F6475] bg-[#F1F0FC] border border-[#DDD5FF] px-2.5 py-0.5 rounded-full font-semibold">
+                  <span className="font-display text-[11px] uppercase tracking-widest text-[#5F6475] bg-[#F1F0FC] border border-[#DDD5FF] px-2.5 py-0.5 rounded-full font-semibold">
                     Primary Capability
                   </span>
                 </div>
@@ -95,7 +95,7 @@ export default function ServicesIndexPage() {
               >
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-mono text-xs font-bold text-[#4D5EF6]">{d.num}</span>
-                  <span className="text-[10px] font-display text-[#5F6475] uppercase tracking-wider">
+                  <span className="text-[11px] font-display text-[#5F6475] uppercase tracking-wider">
                     {d.supportsCapability}
                   </span>
                 </div>

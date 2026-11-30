@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Compass, Layers } from "lucide-rea
 import SectionHeading from "@/components/ui/SectionHeading";
 import MagneticButton from "@/components/ui/MagneticButton";
 import JsonLd from "@/components/seo/JsonLd";
+import ProjectVisualDirection from "@/components/work/ProjectVisualDirection";
 import { projects } from "@/data/projects";
 
 export const dynamicParams = false;
@@ -107,7 +108,7 @@ export default async function ProjectDetailPage({ params }) {
         {/* Conceptual Direction Banner */}
         <div className={`rounded-3xl border border-white/95 bg-gradient-to-br ${project.accentBg} p-8 md:p-10 mb-10 shadow-[0_12px_40px_rgba(105,91,180,0.06)] flex flex-col md:flex-row md:items-center justify-between gap-6`}>
           <div>
-            <span className="font-mono text-[10px] uppercase tracking-widest text-[#5F6475] font-bold block mb-2">
+            <span className="font-mono text-[11px] uppercase tracking-widest text-[#5F6475] font-bold block mb-2">
               {project.conceptLabel}
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-black text-[#10111A] mb-3">
@@ -117,13 +118,10 @@ export default async function ProjectDetailPage({ params }) {
               {project.summary}
             </p>
           </div>
-          <div
-            className="w-20 h-20 rounded-3xl shrink-0 border-2 border-white shadow-md flex items-center justify-center"
-            style={{ backgroundColor: project.accent }}
-            aria-hidden="true"
-          >
-            <div className="w-8 h-8 rounded-full border-2 border-white/80" />
-          </div>
+          <ProjectVisualDirection
+            projectId={project.id}
+            conceptTitle={project.conceptTitle}
+          />
         </div>
 
         {/* Focus Pillars Grid */}
@@ -204,7 +202,7 @@ export default async function ProjectDetailPage({ params }) {
             <div className="flex items-center gap-3">
               <ArrowLeft className="w-4 h-4 text-[#5F6475] group-hover:-translate-x-1 group-hover:text-[#4D5EF6] transition-all shrink-0" aria-hidden="true" />
               <div>
-                <span className="font-mono text-[9px] uppercase tracking-wider text-[#5F6475] block">Previous Work</span>
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#5F6475] block">Previous Work</span>
                 <span className="font-display text-sm font-bold text-[#10111A] group-hover:text-[#4D5EF6] transition-colors">{prevProject.brand}</span>
               </div>
             </div>
@@ -216,7 +214,7 @@ export default async function ProjectDetailPage({ params }) {
           >
             <div className="flex items-center gap-3 text-right">
               <div>
-                <span className="font-mono text-[9px] uppercase tracking-wider text-[#5F6475] block">Next Work</span>
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#5F6475] block">Next Work</span>
                 <span className="font-display text-sm font-bold text-[#10111A] group-hover:text-[#4D5EF6] transition-colors">{nextProject.brand}</span>
               </div>
               <ArrowRight className="w-4 h-4 text-[#5F6475] group-hover:translate-x-1 group-hover:text-[#4D5EF6] transition-all shrink-0" aria-hidden="true" />

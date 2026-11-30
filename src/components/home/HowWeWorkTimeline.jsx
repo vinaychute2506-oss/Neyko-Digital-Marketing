@@ -5,7 +5,7 @@ import { neykoMethod } from "@/data/services";
 
 export default function HowWeWorkTimeline() {
   return (
-    <section className="py-24 md:py-32 bg-[#F6F5FF] border-t border-white/60 relative z-10 overflow-hidden scroll-mt-24 md:scroll-mt-32" id="method">
+    <section className="py-16 md:py-24 bg-[#F6F5FF] border-t border-white/60 relative z-10 overflow-hidden scroll-mt-24 md:scroll-mt-32" id="method">
       <div className="absolute top-1/3 -left-48 w-96 h-96 bg-[#8B5CF6]/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="container mx-auto px-6 md:px-12 relative z-10">

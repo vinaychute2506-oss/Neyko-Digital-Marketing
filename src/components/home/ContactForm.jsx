@@ -407,7 +407,7 @@ export default function ContactForm({ initialIndustry, initialService, standalon
 
                   {/* Full Name */}
                   <div className="flex flex-col gap-1.5">
-                    <label htmlFor="lead-name" className="font-display text-[10px] uppercase tracking-wider text-[#5F6475] font-semibold">
+                    <label htmlFor="lead-name" className="font-display text-[11px] uppercase tracking-wider text-[#5F6475] font-semibold">
                       Full Name *
                     </label>
                     <input
@@ -440,7 +440,7 @@ export default function ContactForm({ initialIndustry, initialService, standalon
 
                   {/* Company */}
                   <div className="flex flex-col gap-1.5">
-                    <label htmlFor="lead-company" className="font-display text-[10px] uppercase tracking-wider text-[#5F6475] font-semibold">
+                    <label htmlFor="lead-company" className="font-display text-[11px] uppercase tracking-wider text-[#5F6475] font-semibold">
                       Company or Brand *
                     </label>
                     <input
@@ -473,7 +473,7 @@ export default function ContactForm({ initialIndustry, initialService, standalon
 
                   {/* Work Email */}
                   <div className="flex flex-col gap-1.5">
-                    <label htmlFor="lead-email" className="font-display text-[10px] uppercase tracking-wider text-[#5F6475] font-semibold">
+                    <label htmlFor="lead-email" className="font-display text-[11px] uppercase tracking-wider text-[#5F6475] font-semibold">
                       Work Email *
                     </label>
                     <input
@@ -506,7 +506,7 @@ export default function ContactForm({ initialIndustry, initialService, standalon
 
                   {/* Website */}
                   <div className="flex flex-col gap-1.5">
-                    <label htmlFor="lead-website" className="font-display text-[10px] uppercase tracking-wider text-[#5F6475] font-semibold">
+                    <label htmlFor="lead-website" className="font-display text-[11px] uppercase tracking-wider text-[#5F6475] font-semibold">
                       Website URL
                     </label>
                     <input
@@ -539,7 +539,7 @@ export default function ContactForm({ initialIndustry, initialService, standalon
 
                   {/* Industry Category */}
                   <div className="flex flex-col gap-1.5">
-                    <label htmlFor="lead-industry" className="font-display text-[10px] uppercase tracking-wider text-[#5F6475] font-semibold">
+                    <label htmlFor="lead-industry" className="font-display text-[11px] uppercase tracking-wider text-[#5F6475] font-semibold">
                       Category / Industry
                     </label>
                     <select
@@ -558,7 +558,7 @@ export default function ContactForm({ initialIndustry, initialService, standalon
 
                   {/* Capability Focus */}
                   <div className="flex flex-col gap-1.5">
-                    <label htmlFor="lead-service" className="font-display text-[10px] uppercase tracking-wider text-[#5F6475] font-semibold">
+                    <label htmlFor="lead-service" className="font-display text-[11px] uppercase tracking-wider text-[#5F6475] font-semibold">
                       Capability Focus
                     </label>
                     <select
@@ -577,7 +577,7 @@ export default function ContactForm({ initialIndustry, initialService, standalon
 
                   {/* Engagement Scope */}
                   <div className="flex flex-col gap-1.5">
-                    <label htmlFor="lead-budget" className="font-display text-[10px] uppercase tracking-wider text-[#5F6475] font-semibold">
+                    <label htmlFor="lead-budget" className="font-display text-[11px] uppercase tracking-wider text-[#5F6475] font-semibold">
                       Engagement Scope
                     </label>
                     <select
@@ -596,7 +596,7 @@ export default function ContactForm({ initialIndustry, initialService, standalon
 
                   {/* Primary Objective */}
                   <div className="flex flex-col gap-1.5">
-                    <label htmlFor="lead-goal" className="font-display text-[10px] uppercase tracking-wider text-[#5F6475] font-semibold">
+                    <label htmlFor="lead-goal" className="font-display text-[11px] uppercase tracking-wider text-[#5F6475] font-semibold">
                       Primary Objective
                     </label>
                     <select
@@ -666,12 +666,12 @@ export default function ContactForm({ initialIndustry, initialService, standalon
                     Thank you, <span className="text-[#10111A] font-semibold">{name}</span>. Your project inquiry for <span className="text-[#10111A] font-semibold">{company}</span> has been durably recorded.
                   </p>
                   {confirmedLeadId && (
-                    <div className="mt-2 font-mono text-[9px] text-[#5F6475] uppercase tracking-wider bg-white border border-[#DDD5FF] px-3 py-1 rounded-md shadow-xs">
+                    <div className="mt-2 font-mono text-[11px] text-[#5F6475] uppercase tracking-wider bg-white border border-[#DDD5FF] px-3 py-1 rounded-md shadow-xs">
                       CONFIRMATION REF: {confirmedLeadId.slice(0, 18)}...
                     </div>
                   )}
                   {isMockPersisted && (
-                    <div className="mt-2 font-mono text-[10px] text-amber-700 uppercase tracking-widest bg-amber-50 border border-amber-200 px-3 py-1 rounded-full font-bold">
+                    <div className="mt-2 font-mono text-[11px] text-amber-700 uppercase tracking-widest bg-amber-50 border border-amber-200 px-3 py-1 rounded-full font-bold">
                       TEST HARNESS // MOCK PERSISTED
                     </div>
                   )}

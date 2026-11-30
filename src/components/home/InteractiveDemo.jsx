@@ -108,7 +108,7 @@ export default function InteractiveDemo() {
                   <h2 className="font-display text-base font-bold text-[#10111A]">
                     Framework Builder
                   </h2>
-                  <span className="font-display text-[9px] uppercase tracking-wider text-[#5F6475]">
+                  <span className="font-display text-[11px] uppercase tracking-wider text-[#5F6475]">
                     Deterministic Preview Input
                   </span>
                 </div>
@@ -130,7 +130,7 @@ export default function InteractiveDemo() {
             <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
               {/* Brand Category */}
               <div className="flex flex-col gap-2">
-                <label htmlFor="demo-business" className="font-display text-[10px] uppercase tracking-wider text-[#5F6475] font-semibold">
+                <label htmlFor="demo-business" className="font-display text-[11px] uppercase tracking-wider text-[#5F6475] font-semibold">
                   Brand / Format Category
                 </label>
                 <select
@@ -151,7 +151,7 @@ export default function InteractiveDemo() {
 
               {/* Capability Focus */}
               <div className="flex flex-col gap-2">
-                <label htmlFor="demo-focus" className="font-display text-[10px] uppercase tracking-wider text-[#5F6475] font-semibold">
+                <label htmlFor="demo-focus" className="font-display text-[11px] uppercase tracking-wider text-[#5F6475] font-semibold">
                   Primary Capability Lead
                 </label>
                 <select
@@ -170,7 +170,7 @@ export default function InteractiveDemo() {
 
               {/* Project Focus Context */}
               <div className="flex flex-col gap-2">
-                <label htmlFor="demo-context" className="font-display text-[10px] uppercase tracking-wider text-[#5F6475] font-semibold">
+                <label htmlFor="demo-context" className="font-display text-[11px] uppercase tracking-wider text-[#5F6475] font-semibold">
                   Campaign Horizon / Priority *
                 </label>
                 <input
@@ -276,28 +276,28 @@ export default function InteractiveDemo() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDD5FF]/60 pb-4 mb-5">
                     <div>
-                      <span className="font-display text-[9px] uppercase tracking-wider text-[#4D5EF6] font-bold block mb-1">
+                      <span className="font-display text-[11px] uppercase tracking-wider text-[#4D5EF6] font-bold block mb-1">
                         Illustrative Planning Blueprint // {result.contextLabel}
                       </span>
                       <h3 className="font-display text-lg font-bold text-[#10111A]">
                         {result.planTitle}
                       </h3>
                     </div>
-                    <span className="font-display text-[9px] uppercase tracking-wider text-[#5F6475] border border-[#DDD5FF] bg-white px-2.5 py-1 rounded-full font-semibold">
+                    <span className="font-display text-[11px] uppercase tracking-wider text-[#5F6475] border border-[#DDD5FF] bg-white px-2.5 py-1 rounded-full font-semibold">
                       CONCEPTUAL PREVIEW
                     </span>
                   </div>
 
                   <div className="flex flex-col gap-3.5 text-xs">
                     <div className="p-3.5 rounded-xl bg-white/90 border border-white shadow-xs">
-                      <span className="font-display text-[9px] uppercase tracking-wider text-[#5F6475] block mb-1 font-bold">
+                      <span className="font-display text-[11px] uppercase tracking-wider text-[#5F6475] block mb-1 font-bold">
                         Capability Direction
                       </span>
                       <p className="text-[#10111A] font-light leading-relaxed">{result.capabilitySummary}</p>
                     </div>
 
                     <div className="p-3.5 rounded-xl bg-white/90 border border-white shadow-xs">
-                      <span className="font-display text-[9px] uppercase tracking-wider text-[#5F6475] block mb-1 font-bold">
+                      <span className="font-display text-[11px] uppercase tracking-wider text-[#5F6475] block mb-1 font-bold">
                         Channels &amp; Creative Systems
                       </span>
                       <p className="text-[#10111A] font-light leading-relaxed mb-1.5">{result.channelArchitecture}</p>
@@ -305,7 +305,7 @@ export default function InteractiveDemo() {
                     </div>
 
                     <div className="p-3.5 rounded-xl bg-white/90 border border-white shadow-xs">
-                      <span className="font-display text-[9px] uppercase tracking-wider text-[#5F6475] block mb-2 font-bold">
+                      <span className="font-display text-[11px] uppercase tracking-wider text-[#5F6475] block mb-2 font-bold">
                         Five-Stage Execution Sequence
                       </span>
                       <ul className="flex flex-col gap-1.5 text-[#10111A] font-light">
@@ -316,7 +316,7 @@ export default function InteractiveDemo() {
                     </div>
 
                     <div className="p-3.5 rounded-xl bg-[#F6F5FF] border border-[#DDD5FF]/70 text-[#5F6475]">
-                      <strong className="font-display text-[9px] uppercase tracking-wider text-[#10111A] block mb-1">
+                      <strong className="font-display text-[11px] uppercase tracking-wider text-[#10111A] block mb-1">
                         Measurement Approach:
                       </strong>
                       <p className="font-light leading-relaxed">{result.measurementFocus}</p>

@@ -66,7 +66,7 @@ export default function AboutPage() {
               <div className="w-12 h-12 rounded-2xl bg-[#8B5CF6]/10 text-[#7234E8] flex items-center justify-center mb-6">
                 <Compass className="w-6 h-6" aria-hidden="true" />
               </div>
-              <span className="font-display text-[10px] font-bold uppercase tracking-widest text-[#7234E8] block mb-1">
+              <span className="font-display text-[11px] font-bold uppercase tracking-widest text-[#7234E8] block mb-1">
                 The NEYKO Point of View
               </span>
               <h2 className="font-display text-xl font-bold text-[#10111A] mb-4">
@@ -84,7 +84,7 @@ export default function AboutPage() {
                 ))}
               </ul>
             </div>
-            <div className="mt-8 pt-4 border-t border-[#DDD5FF]/50 text-[10px] font-mono text-[#7234E8] font-semibold uppercase tracking-wider">
+            <div className="mt-8 pt-4 border-t border-[#DDD5FF]/50 text-[11px] font-mono text-[#7234E8] font-semibold uppercase tracking-wider">
               01 // THE STORY
             </div>
           </div>
@@ -94,7 +94,7 @@ export default function AboutPage() {
               <div className="w-12 h-12 rounded-2xl bg-[#4D8DFF]/10 text-[#1A60E0] flex items-center justify-center mb-6">
                 <Layers className="w-6 h-6" aria-hidden="true" />
               </div>
-              <span className="font-display text-[10px] font-bold uppercase tracking-widest text-[#1A60E0] block mb-1">
+              <span className="font-display text-[11px] font-bold uppercase tracking-widest text-[#1A60E0] block mb-1">
                 One Joined-Up Growth Partner
               </span>
               <h2 className="font-display text-xl font-bold text-[#10111A] mb-4">
@@ -112,7 +112,7 @@ export default function AboutPage() {
                 ))}
               </ul>
             </div>
-            <div className="mt-8 pt-4 border-t border-[#DDD5FF]/50 text-[10px] font-mono text-[#1A60E0] font-semibold uppercase tracking-wider">
+            <div className="mt-8 pt-4 border-t border-[#DDD5FF]/50 text-[11px] font-mono text-[#1A60E0] font-semibold uppercase tracking-wider">
               02 // THE SYSTEM
             </div>
           </div>
@@ -132,13 +132,13 @@ export default function AboutPage() {
           </div>
 
           <div className="pt-8">
-            <span className="font-display text-[10px] uppercase tracking-widest text-[#4D5EF6] font-bold block mb-2">
+            <span className="font-display text-[11px] uppercase tracking-widest text-[#4D5EF6] font-bold block mb-2">
               The NEYKO Method — Clear Thinking. Decisive Execution.
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-4">
               {neykoMethod.map((m) => (
                 <div key={m.num} className="p-4 rounded-2xl bg-[#F6F5FF] border border-[#DDD5FF]/70">
-                  <span className="font-display text-[10px] font-bold text-[#4D5EF6] block mb-1">
+                  <span className="font-display text-[11px] font-bold text-[#4D5EF6] block mb-1">
                     {m.num} {"//"} {m.phase}
                   </span>
                   <p className="text-xs text-[#5F6475] font-light leading-relaxed">{m.desc}</p>
@@ -152,7 +152,7 @@ export default function AboutPage() {
         <div className="border border-white/95 bg-white/90 backdrop-blur-xl p-10 md:p-12 rounded-3xl mt-12 text-center max-w-3xl mx-auto relative overflow-hidden shadow-[0_14px_45px_rgba(105,91,180,0.08)]">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#4D8DFF] via-[#6B7BFF] to-[#8B5CF6]" />
 
-          <span className="font-display text-[9px] uppercase tracking-widest text-[#4D5EF6] font-bold block mb-2">
+          <span className="font-display text-[11px] uppercase tracking-widest text-[#4D5EF6] font-bold block mb-2">
             A.I. Tech. Growth. Everything.
           </span>
           <h2 className="font-display text-2xl font-black text-[#10111A] mb-4">

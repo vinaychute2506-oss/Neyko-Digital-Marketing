@@ -93,7 +93,7 @@ export default function CustomCursor() {
       <div
         ref={cursorRingRef}
         aria-hidden="true"
-        className={`fixed top-0 left-0 rounded-full pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 flex items-center justify-center transition-all duration-300 ease-out font-display text-[9px] font-bold tracking-widest uppercase ${
+        className={`fixed top-0 left-0 rounded-full pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 flex items-center justify-center transition-all duration-300 ease-out font-display text-[11px] font-bold tracking-widest uppercase ${
           isHovered
             ? "w-16 h-16 bg-[#10111A] text-white border-transparent shadow-[0_8px_24px_rgba(16,17,26,0.18)]"
             : "w-8 h-8 bg-transparent border border-[#6B7BFF]/35"

@@ -64,7 +64,7 @@ export function DefaultWebGLFallback({ label = "Interactive System Preview", com
         <div className={`${compact ? "w-4 h-4" : "w-6 h-6"} rounded-full bg-gradient-to-br from-[#4D8DFF] to-[#8B5CF6] opacity-75`} />
       </div>
       {!compact && (
-        <span className="font-display text-[10px] uppercase tracking-widest text-[#5F6475] font-semibold mt-3">
+        <span className="font-display text-[11px] uppercase tracking-widest text-[#5F6475] font-semibold mt-3">
           {label}
         </span>
       )}

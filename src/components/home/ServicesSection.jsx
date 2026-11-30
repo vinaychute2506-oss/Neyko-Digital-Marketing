@@ -20,7 +20,7 @@ export default function ServicesSection() {
   };
 
   return (
-    <section className="py-24 md:py-32 bg-[#F6F5FF] border-t border-white/60 relative z-10 overflow-hidden scroll-mt-24 md:scroll-mt-32" id="services">
+    <section className="py-16 md:py-24 bg-[#F6F5FF] border-t border-white/60 relative z-10 overflow-hidden scroll-mt-24 md:scroll-mt-32" id="services">
       <div className="absolute top-1/2 -right-48 w-96 h-96 bg-[#8B5CF6]/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="container mx-auto px-6 md:px-12 relative z-10">
@@ -105,7 +105,7 @@ export default function ServicesSection() {
                             </p>
 
                             <div>
-                              <span className="font-display text-[10px] uppercase tracking-wider text-[#10111A] block mb-2.5 md:mb-3.5 font-bold">
+                              <span className="font-display text-[11px] uppercase tracking-wider text-[#10111A] block mb-2.5 md:mb-3.5 font-bold">
                                 Supported Capabilities Include:
                               </span>
                               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-3">
@@ -141,10 +141,10 @@ export default function ServicesSection() {
                           </div>
 
                           <div className="flex items-center justify-between mt-0.5">
-                            <span className="font-display text-[10px] uppercase tracking-widest text-[#10111A] font-bold">
+                            <span className="font-display text-[11px] uppercase tracking-widest text-[#10111A] font-bold">
                               {service.frameworkTitle}
                             </span>
-                            <span className="text-[9px] font-display text-[#4D5EF6] bg-[#6B7BFF]/10 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
+                            <span className="text-[11px] font-display text-[#4D5EF6] bg-[#6B7BFF]/10 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
                               Framework
                             </span>
                           </div>
@@ -153,7 +153,7 @@ export default function ServicesSection() {
                             {service.frameworkSteps.map((stepObj) => (
                               <div key={stepObj.step} className="border-b border-[#DDD5FF]/40 pb-2 last:border-b-0 last:pb-0">
                                 <div className="flex items-center gap-2 mb-0.5">
-                                  <span className="font-mono text-[10px] font-bold text-[#4D5EF6]">{stepObj.step}</span>
+                                  <span className="font-mono text-[11px] font-bold text-[#4D5EF6]">{stepObj.step}</span>
                                   <span className="text-xs font-display font-bold text-[#10111A]">{stepObj.label}</span>
                                 </div>
                                 <p className="text-[11px] text-[#5F6475] font-light leading-snug">{stepObj.desc}</p>

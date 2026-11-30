@@ -237,7 +237,7 @@ function HeroLogoFallback() {
       aria-label="NEYKO Official Brand Mark"
     >
       <NeykoLogo className="w-36 h-36 sm:w-44 sm:h-44 drop-shadow-[0_14px_28px_rgba(46,123,255,0.22)]" />
-      <span className="font-display text-[10px] uppercase tracking-widest text-[#5F6475] font-semibold mt-4">
+      <span className="font-display text-[11px] uppercase tracking-widest text-[#5F6475] font-semibold mt-4">
         NEYKO. // BRAND SYSTEM
       </span>
     </div>
@@ -250,7 +250,7 @@ export default function HeroCanvas() {
 
   return (
     <div
-      className="w-full h-[280px] sm:h-[360px] md:h-[460px] lg:h-[520px] relative select-none cursor-default pointer-events-none lg:pointer-events-auto"
+      className="w-full h-[240px] sm:h-[310px] md:h-[370px] lg:h-[420px] relative select-none cursor-default pointer-events-none lg:pointer-events-auto"
       style={{ touchAction: "pan-y" }}
     >
       <WebGLFallbackBoundary

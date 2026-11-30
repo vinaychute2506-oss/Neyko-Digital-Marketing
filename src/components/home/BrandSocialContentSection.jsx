@@ -18,7 +18,7 @@ const contentPillars = [
 
 export default function BrandSocialContentSection() {
   return (
-    <section className="py-24 md:py-32 bg-[#F6F5FF] border-t border-white/60 relative z-10 overflow-hidden scroll-mt-24 md:scroll-mt-32" id="brand-content">
+    <section className="py-16 md:py-24 bg-[#F6F5FF] border-t border-white/60 relative z-10 overflow-hidden scroll-mt-24 md:scroll-mt-32" id="brand-content">
       <div className="absolute top-1/3 -right-48 w-96 h-96 bg-[#8B5CF6]/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="container mx-auto px-6 md:px-12 relative z-10">
@@ -38,7 +38,7 @@ export default function BrandSocialContentSection() {
               {/* Brand & Social (02) */}
               <div className="p-6 rounded-3xl border border-white/90 bg-white/80 backdrop-blur-xl shadow-[0_8px_30px_rgba(105,91,180,0.05)] flex flex-col justify-between gap-5">
                 <div>
-                  <span className="font-display text-[10px] uppercase tracking-widest text-[#7234E8] font-bold block mb-2">
+                  <span className="font-display text-[11px] uppercase tracking-widest text-[#7234E8] font-bold block mb-2">
                     02 // BRAND &amp; SOCIAL
                   </span>
                   <h3 className="font-display text-lg font-bold text-[#10111A] mb-3">
@@ -66,7 +66,7 @@ export default function BrandSocialContentSection() {
               {/* Content Production (03) */}
               <div className="p-6 rounded-3xl border border-white/90 bg-white/80 backdrop-blur-xl shadow-[0_8px_30px_rgba(105,91,180,0.05)] flex flex-col justify-between gap-5">
                 <div>
-                  <span className="font-display text-[10px] uppercase tracking-widest text-[#4D5EF6] font-bold block mb-2">
+                  <span className="font-display text-[11px] uppercase tracking-widest text-[#4D5EF6] font-bold block mb-2">
                     03 // CONTENT PRODUCTION
                   </span>
                   <h3 className="font-display text-lg font-bold text-[#10111A] mb-3">
@@ -106,10 +106,10 @@ export default function BrandSocialContentSection() {
                   <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#4D8DFF] to-[#8B5CF6]" />
                   <div>
                     <p className="font-display text-xs font-bold text-[#10111A]">@neyko.creative</p>
-                    <p className="text-[10px] text-[#5F6475]">Brand Presence Concept</p>
+                    <p className="text-[11px] text-[#5F6475]">Brand Presence Concept</p>
                   </div>
                 </div>
-                <span className="text-[9px] font-mono uppercase tracking-wider text-[#4D5EF6] bg-[#6B7BFF]/10 px-2 py-0.5 rounded-full font-bold">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[#4D5EF6] bg-[#6B7BFF]/10 px-2 py-0.5 rounded-full font-bold">
                   CONCEPTUAL
                 </span>
               </div>
@@ -139,7 +139,7 @@ export default function BrandSocialContentSection() {
               {/* Caption Row */}
               <div className="flex items-center justify-between text-xs text-[#5F6475]">
                 <span className="font-light">Content with a point of view.</span>
-                <span className="font-display text-[10px] font-bold uppercase tracking-wider text-[#10111A] bg-[#F1F0FC] px-2.5 py-1 rounded-full border border-[#DDD5FF]">
+                <span className="font-display text-[11px] font-bold uppercase tracking-wider text-[#10111A] bg-[#F1F0FC] px-2.5 py-1 rounded-full border border-[#DDD5FF]">
                   Brand Consistency
                 </span>
               </div>

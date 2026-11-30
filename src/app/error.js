@@ -43,7 +43,7 @@ export default function ErrorBoundary({ error, reset }) {
         {/* Development-only diagnostics (sanitized, never rendered in production) */}
         {process.env.NODE_ENV === "development" && error?.message && (
           <div className="w-full mb-6 p-3 rounded-xl bg-rose-50/70 border border-rose-200/60 text-left">
-            <span className="block font-mono text-[10px] text-rose-700 uppercase tracking-wider font-semibold mb-1">
+            <span className="block font-mono text-[11px] text-rose-700 uppercase tracking-wider font-semibold mb-1">
               Dev Diagnostics (Hidden in Production)
             </span>
             <p className="font-mono text-xs text-[#10111A] break-words line-clamp-3">

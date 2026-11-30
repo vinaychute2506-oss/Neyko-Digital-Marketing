@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
-  Compass, Layers, Film, Target, Code2, Workflow, BarChart3, RefreshCw, ArrowRight
+  Compass, Layers, Film, Target, Code2, Workflow, BarChart3, RefreshCw, ArrowRight, Sparkles, Plug
 } from "lucide-react";
 import SectionHeading from "../ui/SectionHeading";
 
@@ -11,7 +11,7 @@ const WorkflowCanvas = dynamic(() => import("./WorkflowCanvas"), {
   ssr: false,
   loading: () => (
     <div className="w-full h-[320px] md:h-[420px] flex items-center justify-center opacity-40">
-      <span className="font-display text-[9px] uppercase tracking-widest text-[#5F6475]">
+      <span className="font-display text-[11px] uppercase tracking-widest text-[#5F6475]">
         Initializing Interactive Orbit...
       </span>
     </div>
@@ -92,50 +92,79 @@ export default function AiEngine({ standalone = false }) {
 
   return (
     <section
-      className={`${standalone ? "py-14 md:py-20" : "py-24 md:py-32 border-t border-white/60"} bg-[#F6F5FF] relative z-10 overflow-hidden scroll-mt-24 md:scroll-mt-32`}
+      className={`${standalone ? "py-10 md:py-14" : "py-16 md:py-24 border-t border-white/60"} bg-[#F6F5FF] relative z-10 overflow-hidden scroll-mt-24 md:scroll-mt-32`}
       id="digital-ai"
     >
       <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-[#6B7BFF]/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="container mx-auto px-6 md:px-12 relative z-10">
-        <SectionHeading
-          tag={standalone ? "// CONNECTED BY DESIGN" : "07 // DIGITAL, DATA & INTELLIGENT SYSTEMS"}
-          title="Tech that moves work."
-          description="AI-powered ideation, Shopify & web experiences, clean instrumentation and useful automation—applied where they save time or create a clear advantage."
-        />
+        {standalone ? (
+          <div className="mb-10 max-w-2xl">
+            <span className="font-display text-xs uppercase tracking-[0.2em] text-[#4D5EF6] font-bold block mb-2">
+              {"// CONNECTED BY DESIGN"}
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#10111A] tracking-tight mb-2.5">
+              Tech that moves work.
+            </h2>
+            <p className="text-sm sm:text-base text-[#5F6475] font-light leading-relaxed">
+              AI-powered ideation, Shopify &amp; web experiences, clean instrumentation and useful automation—applied where they save time or create a clear advantage.
+            </p>
+          </div>
+        ) : (
+          <SectionHeading
+            tag="07 // DIGITAL, DATA & INTELLIGENT SYSTEMS"
+            title="Tech that moves work."
+            description="AI-powered ideation, Shopify & web experiences, clean instrumentation and useful automation—applied where they save time or create a clear advantage."
+          />
+        )}
 
         {/* Three Portfolio Pillars for Page 12: Tech That Moves Work */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
-          <div className="p-6 rounded-3xl border border-white/90 bg-white/80 backdrop-blur-xl shadow-xs">
-            <span className="font-display text-[10px] font-bold uppercase tracking-widest text-[#4D5EF6] block mb-1.5">
-              AI Solutions
-            </span>
+          <div className="p-6 rounded-3xl border border-white/90 bg-white/85 backdrop-blur-xl shadow-xs hover:border-[#4D5EF6]/30 transition-colors">
+            <div className="flex items-center justify-between mb-3">
+              <span className="font-display text-[11px] font-bold uppercase tracking-widest text-[#4D5EF6]">
+                01 // AI Solutions
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-[#4D5EF6]/10 text-[#4D5EF6] flex items-center justify-center">
+                <Sparkles className="w-4 h-4" aria-hidden="true" />
+              </div>
+            </div>
             <h3 className="font-display text-base font-bold text-[#10111A] mb-1.5">
               Practical Assistants &amp; Creative Systems
             </h3>
-            <p className="text-xs text-[#5F6475] font-light leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#5F6475] font-light leading-relaxed">
               Practical tools and AI-powered ideation workflows designed to assist strategists, editors and campaign teams.
             </p>
           </div>
-          <div className="p-6 rounded-3xl border border-white/90 bg-white/80 backdrop-blur-xl shadow-xs">
-            <span className="font-display text-[10px] font-bold uppercase tracking-widest text-[#7234E8] block mb-1.5">
-              Smart Automation
-            </span>
+          <div className="p-6 rounded-3xl border border-white/90 bg-white/85 backdrop-blur-xl shadow-xs hover:border-[#7234E8]/30 transition-colors">
+            <div className="flex items-center justify-between mb-3">
+              <span className="font-display text-[11px] font-bold uppercase tracking-widest text-[#7234E8]">
+                02 // Smart Automation
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-[#7234E8]/10 text-[#7234E8] flex items-center justify-center">
+                <Workflow className="w-4 h-4" aria-hidden="true" />
+              </div>
+            </div>
             <h3 className="font-display text-base font-bold text-[#10111A] mb-1.5">
               Repeatable Workflows, Fewer Handoffs
             </h3>
-            <p className="text-xs text-[#5F6475] font-light leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#5F6475] font-light leading-relaxed">
               Standardized routing, asset workflows and reporting processes that reduce repetitive manual work across teams.
             </p>
           </div>
-          <div className="p-6 rounded-3xl border border-white/90 bg-white/80 backdrop-blur-xl shadow-xs">
-            <span className="font-display text-[10px] font-bold uppercase tracking-widest text-[#1A60E0] block mb-1.5">
-              Tech Integration
-            </span>
+          <div className="p-6 rounded-3xl border border-white/90 bg-white/85 backdrop-blur-xl shadow-xs hover:border-[#1A60E0]/30 transition-colors">
+            <div className="flex items-center justify-between mb-3">
+              <span className="font-display text-[11px] font-bold uppercase tracking-widest text-[#1A60E0]">
+                03 // Tech Integration
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-[#1A60E0]/10 text-[#1A60E0] flex items-center justify-center">
+                <Plug className="w-4 h-4" aria-hidden="true" />
+              </div>
+            </div>
             <h3 className="font-display text-base font-bold text-[#10111A] mb-1.5">
               Connect The Right Tools Into One Process
             </h3>
-            <p className="text-xs text-[#5F6475] font-light leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#5F6475] font-light leading-relaxed">
               Websites, Shopify, Meta Pixel, Google Tag Manager and analytics linked reliably so signals inform creative and spend.
             </p>
           </div>
@@ -170,14 +199,14 @@ export default function AiEngine({ standalone = false }) {
                   }`}
                 >
                   <Icon className="w-5 h-5" aria-hidden="true" />
-                  <span className={`absolute -top-1.5 -right-1.5 font-display text-[9px] rounded-full w-5 h-5 flex items-center justify-center font-bold shadow-xs ${
+                  <span className={`absolute -top-1.5 -right-1.5 font-display text-[11px] rounded-full w-5 h-5 flex items-center justify-center font-bold shadow-xs ${
                     isActive ? "bg-[#10111A] text-white" : "bg-[#F1F0FC] border border-[#DDD5FF] text-[#5F6475]"
                   }`}>
                     {idx + 1}
                   </span>
                 </div>
 
-                <span className="font-display text-[8px] uppercase tracking-wider text-[#3545EE] font-bold mb-0.5">
+                <span className="font-display text-[11px] uppercase tracking-wider text-[#3545EE] font-bold mb-0.5">
                   {stepItem.group}
                 </span>
                 <p className={`font-display text-xs font-bold mb-1 transition-colors ${
@@ -201,7 +230,7 @@ export default function AiEngine({ standalone = false }) {
               {React.createElement(systemNodes[activeStep].icon, { className: "w-6 h-6" })}
             </div>
             <div>
-              <span className="font-display text-[10px] text-[#3545EE] uppercase tracking-widest font-bold block mb-1">
+              <span className="font-display text-[11px] text-[#3545EE] uppercase tracking-widest font-bold block mb-1">
                 Connected Lever // {systemNodes[activeStep].group}
               </span>
               <h3 className="font-display text-lg sm:text-xl font-bold text-[#10111A] mb-1.5">

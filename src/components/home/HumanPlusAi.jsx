@@ -27,7 +27,7 @@ export default function HumanPlusAi() {
   const [hoveredSide, setHoveredSide] = useState(null);
 
   return (
-    <section className="py-24 md:py-32 bg-[#F6F5FF] border-t border-white/60 relative z-10 overflow-hidden scroll-mt-24 md:scroll-mt-32" id="about-overview">
+    <section className="py-16 md:py-24 bg-[#F6F5FF] border-t border-white/60 relative z-10 overflow-hidden scroll-mt-24 md:scroll-mt-32" id="about-overview">
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-[#6B7BFF]/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="container mx-auto px-6 md:px-12 relative z-10">
@@ -57,7 +57,7 @@ export default function HumanPlusAi() {
                   <Compass className="w-6 h-6" aria-hidden="true" />
                 </div>
                 <div>
-                  <span className="font-display text-[10px] uppercase tracking-widest text-[#7234E8] font-bold block">
+                  <span className="font-display text-[11px] uppercase tracking-widest text-[#7234E8] font-bold block">
                     01 // CREATIVE & BRAND
                   </span>
                   <h3 className="font-display text-xl md:text-2xl font-bold text-[#10111A]">
@@ -86,10 +86,10 @@ export default function HumanPlusAi() {
             </div>
 
             <div className="mt-8 pt-5 border-t border-[#DDD5FF]/50 flex items-center justify-between text-[#5F6475]">
-              <span className="font-display text-[10px] uppercase tracking-wider font-semibold">
+              <span className="font-display text-[11px] uppercase tracking-wider font-semibold">
                 The story earns attention
               </span>
-              <span className="text-[10px] font-mono text-[#7234E8] font-semibold">
+              <span className="text-[11px] font-mono text-[#7234E8] font-semibold">
                 CREATIVE + CONTENT
               </span>
             </div>
@@ -113,7 +113,7 @@ export default function HumanPlusAi() {
                   <Layers className="w-6 h-6" aria-hidden="true" />
                 </div>
                 <div>
-                  <span className="font-display text-[10px] uppercase tracking-widest text-[#1A60E0] font-bold block">
+                  <span className="font-display text-[11px] uppercase tracking-widest text-[#1A60E0] font-bold block">
                     02 // MEDIA & MEASUREMENT
                   </span>
                   <h3 className="font-display text-xl md:text-2xl font-bold text-[#10111A]">
@@ -142,10 +142,10 @@ export default function HumanPlusAi() {
             </div>
 
             <div className="mt-8 pt-5 border-t border-[#DDD5FF]/50 flex items-center justify-between text-[#5F6475]">
-              <span className="font-display text-[10px] uppercase tracking-wider font-semibold">
+              <span className="font-display text-[11px] uppercase tracking-wider font-semibold">
                 The media turns intent into measurable action
               </span>
-              <span className="text-[10px] font-mono text-[#1A60E0] font-semibold">
+              <span className="text-[11px] font-mono text-[#1A60E0] font-semibold">
                 WEB + DATA + MEDIA
               </span>
             </div>
@@ -158,7 +158,7 @@ export default function HumanPlusAi() {
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div>
-              <span className="font-display text-[10px] uppercase tracking-widest text-[#4D5EF6] font-bold block mb-1">
+              <span className="font-display text-[11px] uppercase tracking-widest text-[#4D5EF6] font-bold block mb-1">
                 The NEYKO Point of View
               </span>
               <h3 className="font-display text-xl md:text-2xl font-black text-[#10111A]">

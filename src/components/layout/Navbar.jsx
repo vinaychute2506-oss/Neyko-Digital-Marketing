@@ -164,7 +164,7 @@ export default function Navbar() {
             <span className="font-display font-extrabold text-lg md:text-xl text-[#10111A] tracking-wider flex items-center">
               NEYKO<span className="text-[#8B5CF6]">.</span>
             </span>
-            <span className="hidden sm:inline-block font-display text-[9px] uppercase border border-[#DDD5FF] bg-white/80 text-[#5F6475] px-2 py-0.5 rounded-full tracking-widest group-hover:border-[#8B5CF6]/40 group-hover:text-[#6B7BFF] transition-colors duration-300">
+            <span className="hidden sm:inline-block font-display text-[11px] uppercase border border-[#DDD5FF] bg-white/80 text-[#5F6475] px-2 py-0.5 rounded-full tracking-widest group-hover:border-[#8B5CF6]/40 group-hover:text-[#6B7BFF] transition-colors duration-300">
               agency
             </span>
           </Link>
@@ -273,7 +273,7 @@ export default function Navbar() {
 
             <div className="relative z-10 border-t border-[#DDD5FF] pt-6 flex flex-col gap-5">
               <div className="flex flex-col gap-1">
-                <span className="font-display text-[10px] text-[#5F6475] uppercase tracking-wider font-semibold">
+                <span className="font-display text-[11px] text-[#5F6475] uppercase tracking-wider font-semibold">
                   A.I. Tech. Growth. Everything.
                 </span>
                 <span className="text-[#10111A] font-sans text-xs">

@@ -9,7 +9,7 @@ function ConceptualArtwork({ project }) {
   return (
     <div className={`rounded-2xl border border-[#DDD5FF]/60 bg-gradient-to-br ${project.accentBg} p-5 flex items-center justify-between gap-4 my-6`}>
       <div>
-        <span className="font-display text-[9px] uppercase tracking-widest text-[#5F6475] font-bold block mb-1">
+        <span className="font-display text-[11px] uppercase tracking-widest text-[#5F6475] font-bold block mb-1">
           {project.brand}
         </span>
         <p className="font-display text-lg sm:text-xl font-black tracking-tight text-[#10111A]">
@@ -29,7 +29,7 @@ function ConceptualArtwork({ project }) {
 
 export default function PortfolioMasonry() {
   return (
-    <section className="py-24 md:py-32 bg-[#F6F5FF] border-t border-white/60 relative z-10 overflow-hidden scroll-mt-24 md:scroll-mt-32" id="work">
+    <section className="py-16 md:py-24 bg-[#F6F5FF] border-t border-white/60 relative z-10 overflow-hidden scroll-mt-24 md:scroll-mt-32" id="work">
       <div className="absolute top-1/4 -right-48 w-96 h-96 bg-[#8B5CF6]/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="container mx-auto px-6 md:px-12 relative z-10">
@@ -66,7 +66,7 @@ export default function PortfolioMasonry() {
                 <div>
                   <div className="flex justify-between items-start">
                     <div>
-                      <span className="font-display text-[10px] uppercase tracking-[0.18em] text-[#4D5EF6] font-bold">
+                      <span className="font-display text-[11px] uppercase tracking-[0.18em] text-[#4D5EF6] font-bold">
                         {project.num} {"//"} {project.category}
                       </span>
                       <h3 className="font-display text-2xl md:text-3xl font-black text-[#10111A] mt-1 group-hover:text-[#4D5EF6] transition-colors duration-300">
@@ -88,13 +88,13 @@ export default function PortfolioMasonry() {
                 <div className="border-t border-[#DDD5FF]/50 pt-5 flex flex-wrap items-center justify-between gap-4">
                   <div className="flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
-                      <span key={tag} className="text-[10px] text-[#5F6475] border border-[#DDD5FF] bg-white/90 px-3 py-1 rounded-full font-medium shadow-2xs">
+                      <span key={tag} className="text-[11px] text-[#5F6475] border border-[#DDD5FF] bg-white/90 px-3 py-1 rounded-full font-medium shadow-2xs">
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  <span className="font-display text-[9px] uppercase tracking-widest text-[#5F6475] select-none font-semibold">
+                  <span className="font-display text-[11px] uppercase tracking-widest text-[#5F6475] select-none font-semibold">
                     {project.conceptLabel}
                   </span>
                 </div>
@@ -107,7 +107,7 @@ export default function PortfolioMasonry() {
         <div className="rounded-3xl border border-white/90 bg-white/80 backdrop-blur-xl p-7 sm:p-9 shadow-[0_10px_35px_rgba(105,91,180,0.06)]">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div>
-              <span className="font-display text-[10px] uppercase tracking-widest text-[#7234E8] font-bold block mb-1">
+              <span className="font-display text-[11px] uppercase tracking-widest text-[#7234E8] font-bold block mb-1">
                 04 // ADDITIONAL FORMATS — MORE WAYS WE CREATE
               </span>
               <h3 className="font-display text-xl sm:text-2xl font-black text-[#10111A]">
@@ -135,7 +135,7 @@ export default function PortfolioMasonry() {
                     {cat.desc}
                   </p>
                 </div>
-                <span className="text-[10px] font-display uppercase tracking-wider font-bold text-[#4D5EF6] inline-flex items-center gap-1">
+                <span className="text-[11px] font-display uppercase tracking-wider font-bold text-[#4D5EF6] inline-flex items-center gap-1">
                   Discuss Project <ArrowUpRight className="w-3 h-3" />
                 </span>
               </Link>

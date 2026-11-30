@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
+import ProjectVisualDirection from "@/components/work/ProjectVisualDirection";
 import { projects, additionalFormats } from "@/data/projects";
 
 export const metadata = {
@@ -45,7 +46,7 @@ export default function WorkIndexPage() {
               <div>
                 <div className="flex justify-between items-start mb-5">
                   <div>
-                    <span className="font-display text-[10px] uppercase tracking-wider text-[#4D5EF6] font-bold">
+                    <span className="font-display text-[11px] uppercase tracking-wider text-[#4D5EF6] font-bold">
                       {project.num} {"//"} {project.category}
                     </span>
                     <h2 className="font-display text-2xl md:text-3xl font-black text-[#10111A] mt-1 group-hover:text-[#4D5EF6] transition-colors">
@@ -64,17 +65,17 @@ export default function WorkIndexPage() {
 
                 <div className={`rounded-2xl border border-[#DDD5FF]/60 bg-gradient-to-br ${project.accentBg} p-5 flex items-center justify-between gap-4 mb-6`}>
                   <div>
-                    <span className="font-display text-[9px] uppercase tracking-widest text-[#5F6475] font-bold block mb-1">
-                      Visual Direction
+                    <span className="font-display text-[11px] uppercase tracking-widest text-[#5F6475] font-bold block mb-1">
+                      Visual Direction (Conceptual)
                     </span>
                     <p className="font-display text-lg font-black text-[#10111A]">
                       {project.conceptTitle}
                     </p>
                   </div>
-                  <div
-                    className="w-10 h-10 rounded-xl shrink-0 border border-white/80"
-                    style={{ backgroundColor: project.accent }}
-                    aria-hidden="true"
+                  <ProjectVisualDirection
+                    projectId={project.id}
+                    conceptTitle={project.conceptTitle}
+                    compact
                   />
                 </div>
               </div>
@@ -82,12 +83,12 @@ export default function WorkIndexPage() {
               <div className="border-t border-[#DDD5FF]/40 pt-5 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
-                    <span key={tag} className="text-[10px] text-[#5F6475] border border-[#DDD5FF] bg-white px-2.5 py-0.5 rounded-full font-medium shadow-2xs">
+                    <span key={tag} className="text-[11px] text-[#5F6475] border border-[#DDD5FF] bg-white px-2.5 py-0.5 rounded-full font-medium shadow-2xs">
                       {tag}
                     </span>
                   ))}
                 </div>
-                <span className="font-mono text-[9px] uppercase tracking-wider text-[#5F6475] font-semibold">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#5F6475] font-semibold">
                   {project.conceptLabel}
                 </span>
               </div>
@@ -121,7 +122,7 @@ export default function WorkIndexPage() {
                     {cat.desc}
                   </p>
                 </div>
-                <span className="font-display text-[10px] uppercase tracking-wider font-bold text-[#4D5EF6]">
+                <span className="font-display text-[11px] uppercase tracking-wider font-bold text-[#4D5EF6]">
                   Start a Conversation →
                 </span>
               </Link>

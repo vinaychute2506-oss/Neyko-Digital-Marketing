@@ -44,7 +44,7 @@ export default function ProblemWorkflow() {
   };
 
   return (
-    <section className="py-24 md:py-32 bg-[#F6F5FF] border-t border-white/60 relative z-10 overflow-hidden scroll-mt-24 md:scroll-mt-32" id="growth-performance">
+    <section className="py-16 md:py-24 bg-[#F6F5FF] border-t border-white/60 relative z-10 overflow-hidden scroll-mt-24 md:scroll-mt-32" id="growth-performance">
       <div className="absolute top-1/4 -left-48 w-96 h-96 bg-[#8B5CF6]/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-1/4 -right-48 w-96 h-96 bg-[#4D8DFF]/5 rounded-full blur-[120px] pointer-events-none" />
 
@@ -168,7 +168,7 @@ export default function ProblemWorkflow() {
                       key={item.step}
                       className="p-4 sm:p-5 rounded-2xl border border-white/90 bg-white/80 backdrop-blur-md flex items-start gap-4 shadow-[0_6px_24px_rgba(105,91,180,0.05)]"
                     >
-                      <span className="font-display text-[10px] bg-gradient-to-br from-[#4D8DFF] to-[#6B7BFF] text-white px-2.5 py-1 rounded-full font-bold shrink-0 tracking-wider">
+                      <span className="font-display text-[11px] bg-gradient-to-br from-[#4D8DFF] to-[#6B7BFF] text-white px-2.5 py-1 rounded-full font-bold shrink-0 tracking-wider">
                         {item.step}
                       </span>
                       <div>
@@ -186,7 +186,7 @@ export default function ProblemWorkflow() {
           <div className="lg:col-span-6">
             <div className="rounded-3xl border border-white/95 bg-white/80 backdrop-blur-xl p-7 sm:p-9 shadow-[0_12px_40px_rgba(105,91,180,0.07)] flex flex-col justify-between gap-6">
               <div>
-                <span className="font-display text-[10px] uppercase tracking-widest text-[#4D5EF6] font-bold block mb-2">
+                <span className="font-display text-[11px] uppercase tracking-widest text-[#4D5EF6] font-bold block mb-2">
                   Conversion is the conversation
                 </span>
                 <h3 className="font-display text-xl sm:text-2xl font-bold text-[#10111A] mb-3">
@@ -211,10 +211,10 @@ export default function ProblemWorkflow() {
               {/* Clean Illustrative Signal Graphic */}
               <div className="rounded-2xl border border-[#DDD5FF]/60 bg-[#F6F5FF]/70 p-5">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="font-display text-[10px] uppercase tracking-wider text-[#5F6475] font-bold">
+                  <span className="font-display text-[11px] uppercase tracking-wider text-[#5F6475] font-bold">
                     Iteration Signal Pattern
                   </span>
-                  <span className="text-[10px] font-mono text-[#4D5EF6] font-semibold">
+                  <span className="text-[11px] font-mono text-[#4D5EF6] font-semibold">
                     CONCEPTUAL VIEW
                   </span>
                 </div>
@@ -238,7 +238,7 @@ export default function ProblemWorkflow() {
                     </linearGradient>
                   </defs>
                 </svg>
-                <p className="text-[10px] text-[#5F6475] mt-2 font-light">
+                <p className="text-[11px] text-[#5F6475] mt-2 font-light">
                   * Illustrative framework, not a statement of campaign results.
                 </p>
               </div>

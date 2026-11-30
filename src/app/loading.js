@@ -25,7 +25,7 @@ export default function Loading() {
 
       {/* Branded loading state label */}
       <div className="flex flex-col items-center gap-1.5 text-center relative z-10">
-        <span className="font-mono text-[10px] text-[#3545EE] uppercase tracking-widest font-bold">
+        <span className="font-mono text-[11px] text-[#3545EE] uppercase tracking-widest font-bold">
           NEYKO // LOADING
         </span>
         <span className="font-display text-xs text-[#5F6475] font-light">

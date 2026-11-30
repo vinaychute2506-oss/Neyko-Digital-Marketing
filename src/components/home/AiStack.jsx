@@ -9,7 +9,7 @@ const disciplineIcons = [Cpu, Code2, Target, Film, Share2, Workflow];
 
 export default function AiStack() {
   return (
-    <section className="py-24 md:py-32 bg-[#F6F5FF] border-t border-white/60 relative z-10 overflow-hidden scroll-mt-24 md:scroll-mt-32" id="disciplines">
+    <section className="py-16 md:py-24 bg-[#F6F5FF] border-t border-white/60 relative z-10 overflow-hidden scroll-mt-24 md:scroll-mt-32" id="disciplines">
       <div className="absolute top-1/3 -left-48 w-96 h-96 bg-[#8B5CF6]/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="container mx-auto px-6 md:px-12 relative z-10">
@@ -33,7 +33,7 @@ export default function AiStack() {
                     <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#4D8DFF]/10 to-[#8B5CF6]/15 border border-[#DDD5FF] flex items-center justify-center text-[#4D5EF6] group-hover:scale-105 transition-transform duration-300 shadow-xs">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <span className="font-display text-[10px] uppercase tracking-wider text-[#4D5EF6] bg-[#6B7BFF]/10 px-2.5 py-1 rounded-full font-bold">
+                    <span className="font-display text-[11px] uppercase tracking-wider text-[#4D5EF6] bg-[#6B7BFF]/10 px-2.5 py-1 rounded-full font-bold">
                       {item.num}
                     </span>
                   </div>
@@ -47,7 +47,7 @@ export default function AiStack() {
                   </p>
                 </div>
 
-                <div className="border-t border-[#DDD5FF]/40 pt-3.5 font-display text-[10px] uppercase tracking-wider text-[#5F6475]">
+                <div className="border-t border-[#DDD5FF]/40 pt-3.5 font-display text-[11px] uppercase tracking-wider text-[#5F6475]">
                   Supports: <span className="text-[#10111A] font-semibold">{item.supportsCapability}</span>
                 </div>
               </Link>

@@ -68,7 +68,7 @@ export default function IntelligenceDashboard() {
   };
 
   return (
-    <section className="py-24 md:py-32 bg-[#F6F5FF] border-t border-white/60 relative z-10 overflow-hidden scroll-mt-24 md:scroll-mt-32" id="measurement">
+    <section className="py-16 md:py-24 bg-[#F6F5FF] border-t border-white/60 relative z-10 overflow-hidden scroll-mt-24 md:scroll-mt-32" id="measurement">
       <div className="absolute top-1/2 -right-48 w-96 h-96 bg-[#4D8DFF]/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="container mx-auto px-6 md:px-12 relative z-10">
@@ -85,7 +85,7 @@ export default function IntelligenceDashboard() {
             <span className="font-display text-xs font-bold text-[#10111A] tracking-wide uppercase">
               NEYKO // Measurement Overview
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#4D5EF6] bg-[#6B7BFF]/10 px-2.5 py-0.5 rounded-full font-bold">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[#4D5EF6] bg-[#6B7BFF]/10 px-2.5 py-0.5 rounded-full font-bold">
               Illustrative Framework
             </span>
           </div>
@@ -98,7 +98,7 @@ export default function IntelligenceDashboard() {
               aria-label="Measurement Principles"
               className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#DDD5FF]/50 bg-[#F6F5FF]/60 p-6 flex flex-col gap-3"
             >
-              <span className="font-display text-[9px] uppercase tracking-widest text-[#5F6475] font-bold mb-1">
+              <span className="font-display text-[11px] uppercase tracking-widest text-[#5F6475] font-bold mb-1">
                 Reporting Principles
               </span>
 
@@ -149,7 +149,7 @@ export default function IntelligenceDashboard() {
                   <h3 className="font-display text-lg sm:text-xl font-bold text-[#10111A]">
                     {active.viewTitle}
                   </h3>
-                  <span className="text-[10px] font-display uppercase tracking-wider text-[#5F6475] font-semibold">
+                  <span className="text-[11px] font-display uppercase tracking-wider text-[#5F6475] font-semibold">
                     Conceptual Signals View
                   </span>
                 </div>
@@ -177,7 +177,7 @@ export default function IntelligenceDashboard() {
                   <span className="font-display text-xs font-bold text-[#10111A]">
                     Growth Signals
                   </span>
-                  <span className="font-mono text-[9px] uppercase tracking-wider text-[#5F6475]">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#5F6475]">
                     Directional Model
                   </span>
                 </div>

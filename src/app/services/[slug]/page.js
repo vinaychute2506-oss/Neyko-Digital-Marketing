@@ -120,7 +120,7 @@ export default async function ServiceDetailPage({ params }) {
             </div>
 
             <div className="border-t border-[#DDD5FF]/40 pt-5 flex flex-wrap items-center gap-2">
-              <span className="font-display text-[10px] uppercase tracking-wider text-[#5F6475] font-bold mr-1">
+              <span className="font-display text-[11px] uppercase tracking-wider text-[#5F6475] font-bold mr-1">
                 Supporting Disciplines:
               </span>
               {service.connectedDisciplines.map((disc) => (
@@ -133,7 +133,7 @@ export default async function ServiceDetailPage({ params }) {
 
           {/* Operating Model / Framework Steps */}
           <div className="lg:col-span-5 flex flex-col gap-4 p-7 md:p-8 rounded-3xl border border-white/90 bg-white/85 backdrop-blur-xl shadow-[0_10px_35px_rgba(105,91,180,0.06)]">
-            <span className="font-display text-[10px] font-bold uppercase tracking-widest text-[#4D5EF6]">
+            <span className="font-display text-[11px] font-bold uppercase tracking-widest text-[#4D5EF6]">
               Operating Approach
             </span>
             <h2 className="font-display text-xl font-bold text-[#10111A]">
@@ -147,7 +147,7 @@ export default async function ServiceDetailPage({ params }) {
               {service.frameworkSteps.map((stepObj) => (
                 <div key={stepObj.step} className="p-4 rounded-2xl bg-[#F6F5FF] border border-[#DDD5FF]/70">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="font-mono text-[10px] font-bold text-[#4D5EF6]">{stepObj.step}</span>
+                    <span className="font-mono text-[11px] font-bold text-[#4D5EF6]">{stepObj.step}</span>
                     <span className="font-display text-sm font-bold text-[#10111A]">{stepObj.label}</span>
                   </div>
                   <p className="text-xs text-[#5F6475] font-light leading-relaxed">{stepObj.desc}</p>
@@ -179,7 +179,7 @@ export default async function ServiceDetailPage({ params }) {
 
         {/* Cross-Capability Navigation */}
         <div className="mt-14 pt-10 border-t border-[#DDD5FF]/70">
-          <span className="font-display text-[10px] uppercase tracking-widest text-[#5F6475] font-bold block mb-5">
+          <span className="font-display text-[11px] uppercase tracking-widest text-[#5F6475] font-bold block mb-5">
             Explore Other Capabilities
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -190,14 +190,14 @@ export default async function ServiceDetailPage({ params }) {
                 className="p-5 rounded-2xl border border-white/90 bg-white/75 hover:bg-white transition-all shadow-xs hover:shadow-md flex flex-col justify-between gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3545EE]"
               >
                 <div>
-                  <span className="font-mono text-[10px] font-bold text-[#4D5EF6] block mb-1">
+                  <span className="font-mono text-[11px] font-bold text-[#4D5EF6] block mb-1">
                     {other.num}
                   </span>
                   <h3 className="font-display text-sm font-bold text-[#10111A] group-hover:text-[#4D5EF6] transition-colors">
                     {other.title}
                   </h3>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[10px] font-display uppercase tracking-wider text-[#5F6475] group-hover:text-[#4D5EF6] font-semibold">
+                <span className="inline-flex items-center gap-1 text-[11px] font-display uppercase tracking-wider text-[#5F6475] group-hover:text-[#4D5EF6] font-semibold">
                   View Capability <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                 </span>
               </Link>

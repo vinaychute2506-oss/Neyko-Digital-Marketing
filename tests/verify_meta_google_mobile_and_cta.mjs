@@ -9,51 +9,39 @@ const root = path.join(__dirname, '..');
 const BASE_URL = process.env.BASE_URL || 'http://localhost:3001';
 
 async function run() {
-  const outDir = path.join(root, 'evidence_8_6/meta_google_ads');
+  const outDir = path.join(root, 'evidence_10/phase_10_2/screenshots');
   fs.mkdirSync(outDir, { recursive: true });
 
   const browser = await chromium.launch();
   const context = await browser.newContext({ viewport: { width: 375, height: 812 }, hasTouch: true });
   const page = await context.newPage();
 
-  await page.goto(`${BASE_URL}/services/growth-performance`, { waitUntil: 'networkidle' });
+  // 1. Direct load with #google-ads on mobile 375x812
+  await page.goto(`${BASE_URL}/services/growth-performance#google-ads`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(350);
 
-  // 1. Mobile overflow check
   const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   assert(!mobileOverflow, 'Horizontal overflow detected on 375x812 mobile');
 
-  // 2. Test jump link #meta-ads lands below sticky navbar
-  await page.click('a[href="#meta-ads"]');
-  await page.waitForTimeout(300);
-  const metaPos = await page.evaluate(() => {
-    const nav = document.querySelector('header');
-    const el = document.getElementById('meta-ads');
-    return {
-      navBottom: nav ? nav.getBoundingClientRect().bottom : 0,
-      elTop: el.getBoundingClientRect().top,
-    };
-  });
-  await page.screenshot({ path: path.join(outDir, 'meta-ads-mobile.png') });
+  const googleSelected = await page.getAttribute('#google-ads', 'aria-selected');
+  assert.strictEqual(googleSelected, 'true', 'Google Ads tab not active on #google-ads mobile load');
 
-  // 3. Test jump link #google-ads lands below sticky navbar
-  await page.click('a[href="#google-ads"]');
-  await page.waitForTimeout(300);
-  const googlePos = await page.evaluate(() => {
-    const nav = document.querySelector('header');
+  const tabPos = await page.evaluate(() => {
     const el = document.getElementById('google-ads');
-    return {
-      navBottom: nav ? nav.getBoundingClientRect().bottom : 0,
-      elTop: el.getBoundingClientRect().top,
-    };
+    return { elTop: el.getBoundingClientRect().top };
   });
-  await page.screenshot({ path: path.join(outDir, 'google-ads-mobile.png') });
+  await page.screenshot({ path: path.join(outDir, 'google-ads-tab-mobile.png') });
 
-  console.log('Mobile jump link positions:', { metaPos, googlePos });
-  assert(metaPos.elTop >= metaPos.navBottom - 2, `#meta-ads overlapped navbar: elTop=${metaPos.elTop}, navBottom=${metaPos.navBottom}`);
-  assert(googlePos.elTop >= googlePos.navBottom - 2, `#google-ads overlapped navbar: elTop=${googlePos.elTop}, navBottom=${googlePos.navBottom}`);
+  // Switch to Meta Ads tab on mobile
+  await page.click('#meta-ads');
+  await page.waitForTimeout(300);
+  assert.strictEqual(await page.getAttribute('#meta-ads', 'aria-selected'), 'true');
+  await page.screenshot({ path: path.join(outDir, 'meta-ads-tab-mobile.png') });
 
-  // 4. Click "Enquire About Google Ads" CTA and verify /contact?service=growth-performance preserves service selection
-  await page.click('#google-ads a[href="/contact?service=growth-performance"]');
+  // Switch back to Google Ads and test Contact CTA service preselection
+  await page.click('#google-ads');
+  await page.waitForTimeout(300);
+  await page.click('#panel-google-ads a[href="/contact?service=growth-performance"]');
   await page.waitForURL('**/contact?service=growth-performance');
   await page.waitForSelector('#lead-service');
 
@@ -66,7 +54,7 @@ async function run() {
     };
   });
 
-  console.log('Contact CTA handoff:', contactServiceState);
+  console.log('Mobile & Contact CTA handoff:', { tabPos, contactServiceState });
   assert(contactServiceState.url.includes('service=growth-performance'));
   assert.strictEqual(contactServiceState.selectVal, 'growth-performance', 'Growth & Performance not pre-selected on Contact');
 

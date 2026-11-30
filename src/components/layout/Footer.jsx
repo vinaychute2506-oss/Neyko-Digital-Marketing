@@ -27,7 +27,7 @@ export default function Footer() {
               <span className="tracking-wide">
                 NEYKO<span className="text-[#8B5CF6]">.</span>
               </span>
-              <span className="text-[10px] uppercase tracking-widest text-[#5F6475] border border-[#DDD5FF] bg-white/70 px-2 py-0.5 rounded-full font-normal">
+              <span className="text-[11px] uppercase tracking-widest text-[#5F6475] border border-[#DDD5FF] bg-white/70 px-2 py-0.5 rounded-full font-normal">
                 AGENCY
               </span>
             </Link>
@@ -36,7 +36,7 @@ export default function Footer() {
             </p>
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#6B7BFF]" />
-              <span className="font-display text-[9px] uppercase tracking-widest text-[#5F6475] font-semibold">
+              <span className="font-display text-[11px] uppercase tracking-widest text-[#5F6475] font-semibold">
                 One Joined-Up Growth Partner
               </span>
             </div>
@@ -99,7 +99,7 @@ export default function Footer() {
             </h3>
             <div className="flex flex-col gap-4">
               <div className="p-4 rounded-2xl border border-white/90 bg-white/75 backdrop-blur-sm shadow-2xs">
-                <span className="block font-display text-[9px] uppercase tracking-widest text-[#5F6475] mb-1">
+                <span className="block font-display text-[11px] uppercase tracking-widest text-[#5F6475] mb-1">
                   Instagram Handle
                 </span>
                 <span className="text-[#10111A] text-sm font-semibold tracking-tight block">
