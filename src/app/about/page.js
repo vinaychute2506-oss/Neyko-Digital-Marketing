@@ -101,7 +101,7 @@ export default function AboutPage() {
                 Strategy, execution and evolution.
               </h2>
               <p className="text-sm text-[#5F6475] leading-relaxed font-light mb-5">
-                Not here to just post. We combine sharp creative thinking, data-led paid media, digital storefront foundations and practical intelligent tools so campaigns run with alignment instead of fragmented handoffs.
+                Built to replace fragmented agency handoffs. Strategy, creative, paid media, digital storefronts and practical AI workflows work together so every channel reinforces the next.
               </p>
               <ul className="flex flex-col gap-2.5 text-xs text-[#10111A] font-medium">
                 {["Meta, Google & LinkedIn campaigns", "Websites, Shopify support & CRO", "Meta Pixel, GTM & analytics instrumentation", "Reporting context & iterative improvement"].map((point) => (

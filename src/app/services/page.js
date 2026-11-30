@@ -29,7 +29,7 @@ export default function ServicesIndexPage() {
           as="h1"
           tag="// FOUR PRIMARY CAPABILITIES"
           title="Four capabilities. One connected plan."
-          description="We organize client engagements around four integrated capabilities—uniting strategy, creative, media, web foundations and measurement."
+          description="Four integrated capabilities connecting strategy, creative, media, technology and measurement through our five-stage method: Discover, Design, Build, Launch and Improve."
         />
 
         {/* Four Primary Capabilities Grid */}

@@ -9,7 +9,7 @@ export const services = [
     num: "01",
     title: "Growth & Performance",
     headline: "Make every media dollar work harder.",
-    shortDesc: "Paid media strategy, campaign management, lead generation and e-commerce acquisition built around business objectives.",
+    shortDesc: "Paid media strategy, campaign management, lead generation and e-commerce acquisition — supported by conversion tracking and optimisation around clear business goals.",
     description: "We build paid media programmes around the business objective — not around a platform checklist. From account architecture and offer strategy to creative testing and conversion optimisation, every decision has a job to do.",
     subServices: [
       "Meta Ads (Ad Manager, Business Suite, CRO & creative execution)",
@@ -285,7 +285,7 @@ export const services = [
     title: "Brand & Social",
     headline: "Turn brand priorities into content that works.",
     shortDesc: "Positioning & messaging, social media management, editorial calendars and platform presence built for consistency.",
-    description: "Not just more content. A recognisable voice, better formats and stronger consistency so every platform feels unmistakably yours—giving organic community and paid campaigns more to work with.",
+    description: "Not just more posts. A recognisable voice, structured editorial calendars and cohesive creative formats that strengthen organic engagement and support paid campaigns.",
     subServices: [
       "Positioning & messaging strategy",
       "Social media management & publishing",
@@ -332,7 +332,7 @@ export const services = [
     num: "04",
     title: "Digital & Data",
     headline: "Make the experience measurable.",
-    shortDesc: "Website development, Shopify support, landing pages, CRO, Meta Pixel, Google Tag Manager and campaign reporting.",
+    shortDesc: "Website development, Shopify support, conversion-focused landing pages, Meta Pixel, Google Tag Manager and reporting — turning user behaviour into better business decisions.",
     description: "A site is not just a destination—it is part of the pitch, product experience and path to purchase. We pair clean web & Shopify execution with reliable tracking so every decision works from one clear view of user behaviour.",
     subServices: [
       "Website development & ongoing support",

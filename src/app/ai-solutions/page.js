@@ -29,7 +29,7 @@ export default function AiSolutionsPage() {
           AI Solutions &amp; Automation.
         </h1>
         <p className="text-[#5F6475] text-sm md:text-base font-light mt-3 max-w-2xl mx-auto leading-relaxed">
-          Practical assistants, AI-powered ideation, smarter workflows and useful automation—applied thoughtfully to connect creative, media and measurement tools.
+          Human strategy paired with practical AI assistants, smarter workflows and useful automation — connecting creative, media and measurement to save time and support better decisions.
         </p>
       </div>
 

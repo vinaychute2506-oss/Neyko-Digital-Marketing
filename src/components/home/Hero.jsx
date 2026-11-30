@@ -99,7 +99,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
               className="text-sm sm:text-base md:text-lg text-[#5F6475] font-light max-w-xl mb-4 sm:mb-7 leading-relaxed"
             >
-              Not here to just post. NEYKO combines sharp creative thinking, data-led marketing, digital experiences and intelligent tools into one connected growth partner.
+              Not here to just post. NEYKO combines sharp creative thinking, data-led marketing, digital experiences and practical AI workflows into one connected growth partner.
             </motion.p>
 
             {/* Dual Action CTAs (Direct Links - Zero Nested Interactive Controls) */}

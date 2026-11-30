@@ -27,7 +27,7 @@ export default function ServicesSection() {
         <SectionHeading
           tag="02 // WHAT WE DO"
           title="Four capabilities. One connected plan."
-          description="We bring performance marketing, brand social, content production and digital & data foundations into one focused operating model."
+          description="Performance marketing, brand and social, content production, and digital and data foundations — built to work as one connected growth system."
         />
 
         {/* Four Primary Capabilities Accordions */}
